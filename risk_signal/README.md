@@ -90,6 +90,17 @@ python final_test.py      # one-shot final evaluation on Nov-Dec 2015
 
 > **`time_step` unit:** `time_step` is measured in **whole hours** since the chosen `start_time`. For example, if `start_time` is `2015-09-01 00:00:00`, then `2015-09-01 06:00:00` has `time_step = 6`.
 
+### Sample input (matches the sample output below)
+```json
+{
+  "machine_ids": ["M1"],
+  "at_time": "2015-09-01 06:00:00",
+  "start_time": "2015-09-01 00:00:00",
+  "scenario_id": "azure-pdm-val",
+  "skip_missing": false
+}
+```
+
 ### Sample output row (from `outputs/sample_signals.csv`)
 Machine `M1` at `2015-09-01 06:00:00` (`start_time = 2015-09-01 00:00:00`):
 
@@ -161,3 +172,10 @@ Evaluated once on the held-out **Nov 1 to Dec 31, 2015** period with the saved `
   - The final 24 hours of telemetry are dropped by `labels.py` because the full 24-hour future window cannot be seen.
 - **Data and model files are not in GitHub:** The large CSVs in `data/` and the trained model file `data/model.joblib` are excluded from the repository. Anyone wanting to run real predictions must download the dataset and run the pipeline locally (or use `mock.py` / `outputs/sample_signals.csv` instead).
 - **Fixed threshold in evaluation:** Metrics above use `risk >= 0.5`. Final maintenance decision thresholds and downstream policy rules still belong to team integration decisions.
+
+## Quick debugging note for teammates
+
+- **Machine ID format:** `predict_risk_signals(...)` accepts `"M1"` or `1` (case-insensitive for `"m1"`), and always outputs `"M1"`. Other formats (like `"X1"`, `"M0"`, `0`, or negative numbers) raise a `ValueError`. Duplicate IDs in one call (like `["M1", 1]`) also raise a `ValueError`.
+- **`time_step` errors:** `time_step` is whole hours elapsed since `start_time`. If `at_time` is earlier than `start_time`, or not on an exact whole-hour boundary (e.g. `00:30:00`), a `ValueError` is raised.
+- **Missing hours:** Exact failure-moment rows (dropped by `labels.py`, e.g. `M1` at `2015-09-02 06:00:00`), warm-up rows, and the last 24 hours are not in `data/features.csv`. With the default `skip_missing=False`, `predict_risk_signals(...)` raises a `ValueError`; pass `skip_missing=True` to omit missing rows instead.
+- **Missing data or model files:** `data/*.csv` and `data/model.joblib` are not in GitHub, so calling `predict_risk_signals(...)` without them raises a `FileNotFoundError`. Use `mock.py` or `outputs/sample_signals.csv` instead, or download the 5 Azure PdM CSVs and run `labels.py` → `features.py` → `train.py`. Running `pytest -v` does **not** need `data/`.
