@@ -1,0 +1,39 @@
+KAIROS Final Held-Out Test Results (NO Retraining)
+================================================================
+Model artifact: data\model.joblib
+Requested test period: 2015-11-01 to 2015-12-31
+Actual scored rows: 144,586 (2015-11-01 00:00:00 to 2015-12-31 06:00:00)
+Positive rate (label=1): 0.0185 (2,682 positive rows)
+Alarm threshold: risk >= 0.5
+
+1. Classification Metrics (test period)
+----------------------------------------------------------------
+Simple rule (any error in 24h) | precision: 0.205 | recall: 1.000
+Model (azure-hgb-v1)           | precision: 0.986 | recall: 0.995 | PR-AUC: 0.998
+
+2. Failure Event Lead Times (24h window before each failure)
+----------------------------------------------------------------
+Total real failure events in test period: 114
+Caught (any alarm in 24h before failure): 114/114 (100.0%)
+Caught >= 12 hours ahead:                 111/114 (97.4%)
+Missed completely:                        0/114
+Lead time among caught events:            min=6.0h, median=24.0h, max=24.0h
+Note: 3 event(s) fell within the first 24h of Nov 1 (part of their 24h lookback window occurred before 2015-11-01).
+
+Events with lead time < 24.0h (or missed):
+  - M15 | failure: 2015-11-01 06:00:00 | first alarm: 2015-11-01 00:00:00 | lead: 6.0h | >=12h: NO
+  - M69 | failure: 2015-11-01 06:00:00 | first alarm: 2015-11-01 00:00:00 | lead: 6.0h | >=12h: NO
+  - M90 | failure: 2015-11-01 06:00:00 | first alarm: 2015-11-01 00:00:00 | lead: 6.0h | >=12h: NO
+  - M92 | failure: 2015-12-01 06:00:00 | first alarm: 2015-11-30 11:00:00 | lead: 19.0h | >=12h: YES
+  - M64 | failure: 2015-12-31 06:00:00 | first alarm: 2015-12-30 09:00:00 | lead: 21.0h | >=12h: YES
+
+3. False-Alarm Episodes
+----------------------------------------------------------------
+Episode rule: consecutive false-alarm hours (gap <= 1h) count as 1 episode
+Total test alarm hours:                    2705
+Total false-alarm hours (label=0):         37
+Total false-alarm episodes:                5
+Test coverage:                             100 machines, 144,586 machine-hours (200.81 machine-months at 30 days/month)
+False-alarm episodes per machine per month: 0.025
+Machines with >= 1 false-alarm episode:    5/100
+Max episodes on a single machine:          1
