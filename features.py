@@ -31,11 +31,10 @@ for comp in ["comp1", "comp2", "comp3", "comp4"]:
     df = pd.merge_asof(df, last, on="datetime", by="machineID")
     df[f"days_since_{comp}"] = (df["datetime"] - df.pop("last_time")).dt.total_seconds() / 86400
 
-# 4. Machine details and labels
-df = df.merge(pd.read_csv("data/PdM_machines.csv"), on="machineID")
-labels = load("labelled")[["machineID", "datetime", "label"]]
-df = df.merge(labels, on=["machineID", "datetime"]).dropna()
+# 4. Machine details (no labels or failures — keep every hour with complete features)
+df = df.merge(pd.read_csv("data/PdM_machines.csv"), on="machineID").dropna()
+df = df.sort_values(["machineID", "datetime"]).reset_index(drop=True)
 
 df.to_csv("data/features.csv", index=False)
 print("Rows and columns:", df.shape)
-print(df["label"].value_counts())
+print("Date range:", df["datetime"].min(), "to", df["datetime"].max())

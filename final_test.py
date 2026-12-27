@@ -15,6 +15,7 @@ from sklearn.metrics import average_precision_score, precision_score, recall_sco
 
 MODEL_PATH = Path("data/model.joblib")
 FEATURES_PATH = Path("data/features.csv")
+LABELS_PATH = Path("data/labelled.csv")
 FAILURES_PATH = Path("data/PdM_failures.csv")
 OUTPUT_PATH = Path("outputs/final_test_results.txt")
 
@@ -160,7 +161,11 @@ def main() -> None:
     model = artifact["model"]
     cols: list[str] = list(artifact["columns"])
 
-    df = pd.read_csv(FEATURES_PATH, parse_dates=["datetime"])
+    features = pd.read_csv(FEATURES_PATH, parse_dates=["datetime"])
+    labels = pd.read_csv(LABELS_PATH, parse_dates=["datetime"])[
+        ["machineID", "datetime", "label"]
+    ]
+    df = features.merge(labels, on=["machineID", "datetime"], how="inner")
     df = pd.get_dummies(df, columns=["model"])
     test_df = df[(df["datetime"] >= TEST_START) & (df["datetime"] < TEST_END)].copy()
     if test_df.empty:

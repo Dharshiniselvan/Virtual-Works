@@ -160,7 +160,7 @@ def test_predict_error_cases() -> None:
             model=model, feature_columns=FEATURE_COLUMNS, features_df=features_df,
         )
 
-    with pytest.raises(ValueError, match="No feature row"):
+    with pytest.raises(ValueError, match="unavailable"):
         predict_risk_signals(
             ["M1", "M3"], "2015-09-01 00:00:00",
             model=model, feature_columns=FEATURE_COLUMNS, features_df=features_df,

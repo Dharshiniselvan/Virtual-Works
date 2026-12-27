@@ -9,9 +9,11 @@ This module predicts the probability (from `0` to `1`) that a machine will fail 
 - **`schema.py`** — Defines the `RiskSignal` contract and validates fields (score range `0.0–1.0`, valid `source`, non-empty IDs, non-negative integer `time_step` and `horizon`).
 - **`mock.py`** — Generates reproducible, seeded **mock** risk signals (`source="mock"`, `model_version="mock-v0"`) so teammates can build and test without the dataset or trained model.
 - **`evaluate.py`** — Validates `RiskSignal` DataFrames, computes simple summary counts (including `is_mock_only`), and provides a placeholder hook for `scikit-learn` metrics.
-- **`predict.py`** — Loads the saved model (`data/model.joblib`) and precomputed features (`data/features.csv`), scores **only the exact row at the requested time**, and returns `RiskSignal` objects with `source="model"`, `horizon=24`, `model_version="azure-hgb-v1"`, and machine IDs like `"M1"`.
+- **`features.py`** builds features from telemetry, errors, maintenance, and machines **only** (no labels or failures), keeping every hour with complete features.
+- **`train.py`**, **`leakage_check.py`**, and **`final_test.py`** merge `data/labelled.csv` themselves.
+- **`predict.py`** — Loads the saved model (`data/model.joblib`) and precomputed features (`data/features.csv`), scores **only the exact row at the requested time**, and returns `RiskSignal` objects with `source="model"`, `horizon=24`, `model_version="azure-hgb-v1"`, and machine IDs like `"M1"`. A missing machine-hour is **unavailable**, never treated as zero risk.
 
-> **Note:** For teammates who only need example outputs right away, `outputs/sample_signals.csv` contains real model predictions for 5 machines (`M1`–`M5`) over 48 hours starting `2015-09-01 00:00:00` (239 rows; `M1` at `time_step=30` is omitted because it is a failure timestamp dropped by `labels.py`).
+> **Note:** For teammates who only need example outputs right away, `outputs/sample_signals.csv` contains real model predictions for 5 machines (`M1`–`M5`) over 48 hours starting `2015-09-01 00:00:00` (exported prior to decoupling `features.py` from `labels.py`, so it has 239 rows with `M1` at `time_step=30` omitted; rebuilt `data/features.csv` now includes complete failure-moment hours too).
 
 ## How to run it
 
@@ -22,10 +24,12 @@ Run these commands from the project root folder (using your virtual environment)
 pip install -r requirements.txt
 ```
 
-### 2. Run unit tests (works without the `data/` folder)
+### 2. Run unit and real-model tests
 ```powershell
 pytest -v
 ```
+- `tests/test_predict.py` and `tests/test_risk_signal.py` work **without** the `data/` folder.
+- `tests/test_real_model.py` tests the real saved model and automatically skips if `data/model.joblib` or `data/features.csv` is absent.
 
 ### 3. Generate mock signals (no data or model needed)
 ```python
@@ -59,11 +63,12 @@ python -m risk_signal.predict
 
 ### 5. Full pipeline order (only needed if rebuilding data or model)
 ```powershell
-python labels.py          # creates data/labelled.csv
-python features.py        # creates data/features.csv
-python train.py           # trains and saves data/model.joblib
-python leakage_check.py   # checks for leakage on validation (before Nov 2015)
-python final_test.py      # one-shot final evaluation on Nov-Dec 2015
+python labels.py            # creates data/labelled.csv (needs PdM_failures.csv)
+python features.py          # creates label-free data/features.csv (keeps all complete hours)
+python train.py --no-save   # check training without overwriting data/model.joblib
+python train.py             # trains and saves data/model.joblib (merges labelled.csv)
+python leakage_check.py     # checks for leakage on validation (before Nov 2015)
+python final_test.py        # one-shot final evaluation on Nov-Dec 2015
 ```
 
 ## Input and output fields
@@ -75,7 +80,7 @@ python final_test.py      # one-shot final evaluation on Nov-Dec 2015
 | `at_time` | `"2015-09-01 06:00:00"` | Exact timestamp whose single feature row is scored |
 | `start_time` | `"2015-09-01 00:00:00"` | Reference start time for `time_step` (defaults to `at_time`, giving `0`) |
 | `scenario_id` | `"azure-pdm-val"` | Label attached to every emitted signal |
-| `skip_missing` | `False` (default) | If `False`, raise an error if a row is missing; if `True`, omit missing rows |
+| `skip_missing` | `False` (default) | If `False`, raise `ValueError` ("unavailable") if a row is missing; if `True`, omit unavailable rows (never zero risk) |
 
 ### Output (`RiskSignal`)
 | Field | Type | Meaning |
@@ -166,10 +171,10 @@ Evaluated once on the held-out **Nov 1 to Dec 31, 2015** period with the saved `
 ## Limitations
 
 - **Simulated data:** The Azure PdM dataset is a simulated benchmark with very clean, regular patterns (for example, failures appear at `06:00:00` with sharp 24-hour warning signals). Real factory machines are much noisier, so real-world performance would likely be lower than these scores.
-- **Some hours can't be scored:**
-  - Exact failure-timestamp rows are dropped by `labels.py` (for example, `M1` at `2015-09-02 06:00:00` is missing from `outputs/sample_signals.csv`).
+- **Some hours can't be scored (treated as unavailable, never zero risk):**
   - Early warm-up rows with missing rolling sensor values or missing prior maintenance history are dropped by `features.py`.
-  - The final 24 hours of telemetry are dropped by `labels.py` because the full 24-hour future window cannot be seen.
+  - When calling `predict_risk_signals(...)`, any absent machine-hour raises `ValueError` (default `skip_missing=False`) or is omitted (`skip_missing=True`)—it is **never** returned as `0.0`.
+  - During training/evaluation, `labels.py` drops exact failure-moment rows and the final 24 hours of telemetry (where the full 24h future label cannot be seen). Those rows stay available in label-free `data/features.csv` for scoring if their features are complete.
 - **Data and model files are not in GitHub:** The large CSVs in `data/` and the trained model file `data/model.joblib` are excluded from the repository. Anyone wanting to run real predictions must download the dataset and run the pipeline locally (or use `mock.py` / `outputs/sample_signals.csv` instead).
 - **Fixed threshold in evaluation:** Metrics above use `risk >= 0.5`. Final maintenance decision thresholds and downstream policy rules still belong to team integration decisions.
 
@@ -177,5 +182,5 @@ Evaluated once on the held-out **Nov 1 to Dec 31, 2015** period with the saved `
 
 - **Machine ID format:** `predict_risk_signals(...)` accepts `"M1"` or `1` (case-insensitive for `"m1"`), and always outputs `"M1"`. Other formats (like `"X1"`, `"M0"`, `0`, or negative numbers) raise a `ValueError`. Duplicate IDs in one call (like `["M1", 1]`) also raise a `ValueError`.
 - **`time_step` errors:** `time_step` is whole hours elapsed since `start_time`. If `at_time` is earlier than `start_time`, or not on an exact whole-hour boundary (e.g. `00:30:00`), a `ValueError` is raised.
-- **Missing hours:** Exact failure-moment rows (dropped by `labels.py`, e.g. `M1` at `2015-09-02 06:00:00`), warm-up rows, and the last 24 hours are not in `data/features.csv`. With the default `skip_missing=False`, `predict_risk_signals(...)` raises a `ValueError`; pass `skip_missing=True` to omit missing rows instead.
-- **Missing data or model files:** `data/*.csv` and `data/model.joblib` are not in GitHub, so calling `predict_risk_signals(...)` without them raises a `FileNotFoundError`. Use `mock.py` or `outputs/sample_signals.csv` instead, or download the 5 Azure PdM CSVs and run `labels.py` → `features.py` → `train.py`. Running `pytest -v` does **not** need `data/`.
+- **Missing hours:** Early warm-up rows with incomplete rolling/maintenance features are not in `data/features.csv`. A missing machine-hour is **unavailable**, never zero risk. With the default `skip_missing=False`, `predict_risk_signals(...)` raises a `ValueError`; pass `skip_missing=True` to omit unavailable rows instead.
+- **Missing data or model files:** `data/*.csv` and `data/model.joblib` are not in GitHub, so calling `predict_risk_signals(...)` without them raises a `FileNotFoundError`. Use `mock.py` or `outputs/sample_signals.csv` instead, or download the 5 Azure PdM CSVs and run `labels.py` → `features.py` → `train.py`. Running `pytest -v` still works without `data/` (real-model tests auto-skip).

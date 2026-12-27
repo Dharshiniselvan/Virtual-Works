@@ -117,7 +117,8 @@ def _select_rows_at_time(
     if missing_ids and not skip_missing:
         labels = [format_machine_id(mid) for mid in missing_ids]
         raise ValueError(
-            f"No feature row found at {at_ts} for machine(s): {labels}."
+            f"Feature row unavailable at {at_ts} for machine(s): {labels} "
+            "(missing machine-hours are never treated as zero risk)."
         )
 
     if subset.empty:
@@ -184,6 +185,9 @@ def predict_risk_signals(
         features_path: Path to ``features.csv`` when ``features_df`` is not supplied.
         model_version: Model version string placed on each ``RiskSignal``.
         horizon: Prediction horizon in hours placed on each ``RiskSignal``.
+        skip_missing: If ``False`` (default), raise ``ValueError`` when a requested
+            machine-hour is unavailable. If ``True``, omit unavailable rows.
+            Missing machine-hours are **never** returned as zero risk.
 
     Returns:
         List of validated ``RiskSignal`` objects with ``source="model"``.

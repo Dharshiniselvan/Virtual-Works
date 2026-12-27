@@ -410,8 +410,10 @@ def main() -> None:
     # Check 1 rebuilds features directly from raw CSVs (< 2015-11-01)
     check_1_future_cutoff()
 
-    # Checks 2-5 reuse the same features.csv split and model as train.py (< 2015-11-01)
-    df = load_csv_before_nov("features")
+    # Checks 2-5 merge features.csv and labelled.csv (< 2015-11-01) like train.py
+    features = load_csv_before_nov("features")
+    labels = load_csv_before_nov("labelled")[["machineID", "datetime", "label"]]
+    df = features.merge(labels, on=["machineID", "datetime"], how="inner")
     df = pd.get_dummies(df, columns=["model"])
     train_df = df[df["datetime"] < TRAIN_END].copy()
     val_df = df[(df["datetime"] >= VAL_START) & (df["datetime"] < VAL_END)].copy()
