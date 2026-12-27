@@ -3,6 +3,10 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
 # Virtual environments
 .venv/
@@ -12,11 +16,21 @@ env/
 # Secrets
 .env
 .env.*
+!.env.example
 
 # Generated files
 *.log
 *.tmp
 *.bak
+*.csv
+*.parquet
+*.joblib
+*.pkl
+
+# Frontend dependencies and builds
+node_modules/
+dist/
+build/
 
 # IDE and OS files
 .vscode/
