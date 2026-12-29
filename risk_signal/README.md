@@ -168,6 +168,10 @@ Evaluated once on the held-out **Nov 1 to Dec 31, 2015** period with the saved `
    - `data/PdM_machines.csv`
 3. Run `labels.py`, `features.py`, and `train.py` (in that order) to regenerate `data/labelled.csv`, `data/features.csv`, and `data/model.joblib`.
 
+## Related Round 1 rules
+
+See [ROUND_1_SPEC.md](../docs/ROUND_1_SPEC.md) for the team's agreed Round 1 simulation and integration assumptions (including keeping replayed risk scores unchanged, post-maintenance alert suppression until the suppressed failure timestamp passes, shared configurable four-component PM duration, failure-file isolation, counterfactual labelling, and the open false-alarm alert item).
+
 ## Limitations
 
 - **Simulated data:** The Azure PdM dataset is a simulated benchmark with very clean, regular patterns (for example, failures appear at `06:00:00` with sharp 24-hour warning signals). Real factory machines are much noisier, so real-world performance would likely be lower than these scores.
