@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/api/client.ts","./src/components/factory3d.tsx","./src/components/oegexplorer.tsx","./src/components/overviewpanel.tsx","./src/components/scenarioinfopanel.tsx","./src/types/kairos.ts","./src/utils/oeghelpers.ts","./src/utils/simulationreplay.ts","./src/utils/__tests__/replayandoeg.test.ts"],"version":"5.9.3"}
