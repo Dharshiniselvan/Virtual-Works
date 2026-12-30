@@ -1,0 +1,4548 @@
+{
+  "scenario_metadata": {
+    "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+    "strategy_name": "planned_maintenance",
+    "scenario_configuration": {
+      "topology": "3-stage Azure PdM manufacturing line",
+      "stage_names": [
+        "Forming",
+        "Machining",
+        "Final Inspection"
+      ],
+      "machine_ids": [
+        "M15",
+        "M69",
+        "M90",
+        "M26",
+        "M43",
+        "M78"
+      ],
+      "buffer_capacity": 3,
+      "initial_raw_material": 50,
+      "job_count": 4,
+      "stage_durations_hours": [
+        5.0,
+        4.0,
+        3.0
+      ],
+      "repair_duration_hours": 4.0,
+      "maintenance_duration_hours": 2.0,
+      "risk_warning_threshold": 0.5,
+      "risk_check_interval_hours": 6,
+      "risk_model_artifact": "handoff/data/model.joblib",
+      "risk_features_artifact": "handoff/data/features.csv",
+      "oeg_export_path": "examples/oeg_export.json",
+      "oeg_builder": "oeg.build_oeg_from_simulation"
+    },
+    "initial_conditions": {
+      "machine_count": 6,
+      "stage_count": 3,
+      "job_count": 4,
+      "schedule_id": "SCHED_NOV2015_PLANNED_MAINT_HANDOFF",
+      "source_adapter": "temporary_schedule_adapter",
+      "restart_policy": "resume_remaining",
+      "counterfactual_maintenance_prevention": false
+    },
+    "random_seed": 42,
+    "start_time": "2015-11-01 00:00:00",
+    "end_time": "2015-11-03 00:00:00",
+    "simulation_period_hours": 48.0,
+    "execution_status": "COMPLETED",
+    "notes": [
+      "Metrics derived strictly from discrete simulation events.",
+      "Job delay_hours measures schedule-relative end deviation unless due_time is specified."
+    ]
+  },
+  "production_config": {
+    "stages": [
+      {
+        "stage_id": "STAGE_1",
+        "name": "Forming",
+        "sequence_order": 1,
+        "position_3d": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "stage_id": "STAGE_2",
+        "name": "Machining",
+        "sequence_order": 2,
+        "position_3d": {
+          "x": 10.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "stage_id": "STAGE_3",
+        "name": "Final Inspection",
+        "sequence_order": 3,
+        "position_3d": {
+          "x": 20.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      }
+    ],
+    "machines": [
+      {
+        "machine_id": "M15",
+        "stage_id": "STAGE_1",
+        "capable_operations": [
+          "OP_STAGE_1"
+        ],
+        "capacity": 1,
+        "model_type": "model3",
+        "age": 14,
+        "position_3d": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "machine_id": "M69",
+        "stage_id": "STAGE_2",
+        "capable_operations": [
+          "OP_STAGE_2"
+        ],
+        "capacity": 1,
+        "model_type": "model2",
+        "age": 19,
+        "position_3d": {
+          "x": 10.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "machine_id": "M90",
+        "stage_id": "STAGE_3",
+        "capable_operations": [
+          "OP_STAGE_3"
+        ],
+        "capacity": 1,
+        "model_type": "model2",
+        "age": 2,
+        "position_3d": {
+          "x": 20.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "machine_id": "M26",
+        "stage_id": "STAGE_1",
+        "capable_operations": [
+          "OP_STAGE_1"
+        ],
+        "capacity": 1,
+        "model_type": "model3",
+        "age": 3,
+        "position_3d": {
+          "x": 0.0,
+          "y": 4.0,
+          "z": 0.0
+        }
+      },
+      {
+        "machine_id": "M43",
+        "stage_id": "STAGE_2",
+        "capable_operations": [
+          "OP_STAGE_2"
+        ],
+        "capacity": 1,
+        "model_type": "model3",
+        "age": 14,
+        "position_3d": {
+          "x": 10.0,
+          "y": 4.0,
+          "z": 0.0
+        }
+      },
+      {
+        "machine_id": "M78",
+        "stage_id": "STAGE_3",
+        "capable_operations": [
+          "OP_STAGE_3"
+        ],
+        "capacity": 1,
+        "model_type": "model4",
+        "age": 19,
+        "position_3d": {
+          "x": 20.0,
+          "y": 4.0,
+          "z": 0.0
+        }
+      }
+    ],
+    "buffers": [
+      {
+        "buffer_id": "BUF_RAW_TO_STAGE_1",
+        "from_stage_id": null,
+        "to_stage_id": "STAGE_1",
+        "capacity": 50,
+        "initial_quantity": 50
+      },
+      {
+        "buffer_id": "BUF_STAGE_1_TO_2",
+        "from_stage_id": "STAGE_1",
+        "to_stage_id": "STAGE_2",
+        "capacity": 3,
+        "initial_quantity": 0
+      },
+      {
+        "buffer_id": "BUF_STAGE_2_TO_3",
+        "from_stage_id": "STAGE_2",
+        "to_stage_id": "STAGE_3",
+        "capacity": 3,
+        "initial_quantity": 0
+      }
+    ],
+    "default_maintenance_duration_hours": 2.0,
+    "repair_policy": {
+      "repair_delay_hours": 0.0,
+      "default_repair_duration_hours": 4.0,
+      "component_repair_durations_hours": {}
+    },
+    "restart_policy": "resume_remaining",
+    "enable_counterfactual_maintenance_prevention": false,
+    "counterfactual_prevention_window_hours": 24.0
+  },
+  "machines": [
+    {
+      "machine_id": "M15",
+      "stage_id": "STAGE_1",
+      "current_state": "IDLE",
+      "state_history": [
+        {
+          "machine_id": "M15",
+          "stage_id": "STAGE_1",
+          "from_state": "IDLE",
+          "to_state": "MAINTENANCE",
+          "timestamp": "2015-11-01 02:00:00",
+          "time_step": 2,
+          "reason": "maintenance:MAINT_M15_01",
+          "event_id": "EVT_000009",
+          "job_id": null,
+          "operation_id": null
+        },
+        {
+          "machine_id": "M15",
+          "stage_id": "STAGE_1",
+          "from_state": "MAINTENANCE",
+          "to_state": "IDLE",
+          "timestamp": "2015-11-01 04:00:00",
+          "time_step": 4,
+          "reason": "scheduled_maintenance_completed",
+          "event_id": "EVT_000010",
+          "job_id": null,
+          "operation_id": null
+        },
+        {
+          "machine_id": "M15",
+          "stage_id": "STAGE_1",
+          "from_state": "IDLE",
+          "to_state": "PROCESSING",
+          "timestamp": "2015-11-01 04:00:00",
+          "time_step": 4,
+          "reason": "operation_started",
+          "event_id": "EVT_000013",
+          "job_id": "JOB_002",
+          "operation_id": "JOB_002_OP_1"
+        },
+        {
+          "machine_id": "M15",
+          "stage_id": "STAGE_1",
+          "from_state": "PROCESSING",
+          "to_state": "FAILED",
+          "timestamp": "2015-11-01 06:00:00",
+          "time_step": 6,
+          "reason": "failure:FAIL_M15_0001",
+          "event_id": "EVT_000024",
+          "job_id": "JOB_002",
+          "operation_id": "JOB_002_OP_1"
+        },
+        {
+          "machine_id": "M15",
+          "stage_id": "STAGE_1",
+          "from_state": "FAILED",
+          "to_state": "REPAIR",
+          "timestamp": "2015-11-01 06:00:00",
+          "time_step": 6,
+          "reason": "repair_started",
+          "event_id": "EVT_000028",
+          "job_id": null,
+          "operation_id": null
+        },
+        {
+          "machine_id": "M15",
+          "stage_id": "STAGE_1",
+          "from_state": "REPAIR",
+          "to_state": "IDLE",
+          "timestamp": "2015-11-01 10:00:00",
+          "time_step": 10,
+          "reason": "repair_completed",
+          "event_id": "EVT_000044",
+          "job_id": null,
+          "operation_id": null
+        },
+        {
+          "machine_id": "M15",
+          "stage_id": "STAGE_1",
+          "from_state": "IDLE",
+          "to_state": "PROCESSING",
+          "timestamp": "2015-11-01 10:00:00",
+          "time_step": 10,
+          "reason": "operation_resumed",
+          "event_id": "EVT_000051",
+          "job_id": "JOB_002",
+          "operation_id": "JOB_002_OP_1"
+        },
+        {
+          "machine_id": "M15",
+          "stage_id": "STAGE_1",
+          "from_state": "PROCESSING",
+          "to_state": "IDLE",
+          "timestamp": "2015-11-01 13:00:00",
+          "time_step": 13,
+          "reason": "operation_completed",
+          "event_id": "EVT_000061",
+          "job_id": "JOB_002",
+          "operation_id": "JOB_002_OP_1"
+        },
+        {
+          "machine_id": "M15",
+          "stage_id": "STAGE_1",
+          "from_state": "IDLE",
+          "to_state": "PROCESSING",
+          "timestamp": "2015-11-01 13:00:00",
+          "time_step": 13,
+          "reason": "operation_started",
+          "event_id": "EVT_000071",
+          "job_id": "JOB_004",
+          "operation_id": "JOB_004_OP_1"
+        },
+        {
+          "machine_id": "M15",
+          "stage_id": "STAGE_1",
+          "from_state": "PROCESSING",
+          "to_state": "IDLE",
+          "timestamp": "2015-11-01 18:00:00",
+          "time_step": 18,
+          "reason": "operation_completed",
+          "event_id": "EVT_000094",
+          "job_id": "JOB_004",
+          "operation_id": "JOB_004_OP_1"
+        }
+      ],
+      "current_job_id": null,
+      "current_operation_id": null,
+      "processing_progress": 0.0,
+      "downtime_hours": 6.0,
+      "planned_maintenance_downtime_hours": 2.0,
+      "unexpected_failure_downtime_hours": 4.0,
+      "processing_time_hours": 10.0,
+      "idle_time_hours": 32.0,
+      "utilization": 0.208333,
+      "position_3d": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      }
+    },
+    {
+      "machine_id": "M69",
+      "stage_id": "STAGE_2",
+      "current_state": "IDLE",
+      "state_history": [
+        {
+          "machine_id": "M69",
+          "stage_id": "STAGE_2",
+          "from_state": "IDLE",
+          "to_state": "FAILED",
+          "timestamp": "2015-11-01 06:00:00",
+          "time_step": 6,
+          "reason": "failure:FAIL_M69_0002",
+          "event_id": "EVT_000026",
+          "job_id": null,
+          "operation_id": null
+        },
+        {
+          "machine_id": "M69",
+          "stage_id": "STAGE_2",
+          "from_state": "FAILED",
+          "to_state": "REPAIR",
+          "timestamp": "2015-11-01 06:00:00",
+          "time_step": 6,
+          "reason": "repair_started",
+          "event_id": "EVT_000029",
+          "job_id": null,
+          "operation_id": null
+        },
+        {
+          "machine_id": "M69",
+          "stage_id": "STAGE_2",
+          "from_state": "REPAIR",
+          "to_state": "IDLE",
+          "timestamp": "2015-11-01 10:00:00",
+          "time_step": 10,
+          "reason": "repair_completed",
+          "event_id": "EVT_000045",
+          "job_id": null,
+          "operation_id": null
+        },
+        {
+          "machine_id": "M69",
+          "stage_id": "STAGE_2",
+          "from_state": "IDLE",
+          "to_state": "PROCESSING",
+          "timestamp": "2015-11-01 10:00:00",
+          "time_step": 10,
+          "reason": "operation_started",
+          "event_id": "EVT_000054",
+          "job_id": "JOB_003",
+          "operation_id": "JOB_003_OP_2"
+        },
+        {
+          "machine_id": "M69",
+          "stage_id": "STAGE_2",
+          "from_state": "PROCESSING",
+          "to_state": "IDLE",
+          "timestamp": "2015-11-01 14:00:00",
+          "time_step": 14,
+          "reason": "operation_completed",
+          "event_id": "EVT_000075",
+          "job_id": "JOB_003",
+          "operation_id": "JOB_003_OP_2"
+        }
+      ],
+      "current_job_id": null,
+      "current_operation_id": null,
+      "processing_progress": 0.0,
+      "downtime_hours": 4.0,
+      "planned_maintenance_downtime_hours": 0.0,
+      "unexpected_failure_downtime_hours": 4.0,
+      "processing_time_hours": 4.0,
+      "idle_time_hours": 40.0,
+      "utilization": 0.083333,
+      "position_3d": {
+        "x": 10.0,
+        "y": 0.0,
+        "z": 0.0
+      }
+    },
+    {
+      "machine_id": "M90",
+      "stage_id": "STAGE_3",
+      "current_state": "IDLE",
+      "state_history": [
+        {
+          "machine_id": "M90",
+          "stage_id": "STAGE_3",
+          "from_state": "IDLE",
+          "to_state": "FAILED",
+          "timestamp": "2015-11-01 06:00:00",
+          "time_step": 6,
+          "reason": "failure:FAIL_M90_0003",
+          "event_id": "EVT_000027",
+          "job_id": null,
+          "operation_id": null
+        },
+        {
+          "machine_id": "M90",
+          "stage_id": "STAGE_3",
+          "from_state": "FAILED",
+          "to_state": "REPAIR",
+          "timestamp": "2015-11-01 06:00:00",
+          "time_step": 6,
+          "reason": "repair_started",
+          "event_id": "EVT_000030",
+          "job_id": null,
+          "operation_id": null
+        },
+        {
+          "machine_id": "M90",
+          "stage_id": "STAGE_3",
+          "from_state": "REPAIR",
+          "to_state": "IDLE",
+          "timestamp": "2015-11-01 10:00:00",
+          "time_step": 10,
+          "reason": "repair_completed",
+          "event_id": "EVT_000046",
+          "job_id": null,
+          "operation_id": null
+        },
+        {
+          "machine_id": "M90",
+          "stage_id": "STAGE_3",
+          "from_state": "IDLE",
+          "to_state": "PROCESSING",
+          "timestamp": "2015-11-01 14:00:00",
+          "time_step": 14,
+          "reason": "operation_started",
+          "event_id": "EVT_000081",
+          "job_id": "JOB_003",
+          "operation_id": "JOB_003_OP_3"
+        },
+        {
+          "machine_id": "M90",
+          "stage_id": "STAGE_3",
+          "from_state": "PROCESSING",
+          "to_state": "IDLE",
+          "timestamp": "2015-11-01 17:00:00",
+          "time_step": 17,
+          "reason": "operation_completed",
+          "event_id": "EVT_000088",
+          "job_id": "JOB_003",
+          "operation_id": "JOB_003_OP_3"
+        }
+      ],
+      "current_job_id": null,
+      "current_operation_id": null,
+      "processing_progress": 0.0,
+      "downtime_hours": 4.0,
+      "planned_maintenance_downtime_hours": 0.0,
+      "unexpected_failure_downtime_hours": 4.0,
+      "processing_time_hours": 3.0,
+      "idle_time_hours": 41.0,
+      "utilization": 0.0625,
+      "position_3d": {
+        "x": 20.0,
+        "y": 0.0,
+        "z": 0.0
+      }
+    },
+    {
+      "machine_id": "M26",
+      "stage_id": "STAGE_1",
+      "current_state": "IDLE",
+      "state_history": [
+        {
+          "machine_id": "M26",
+          "stage_id": "STAGE_1",
+          "from_state": "IDLE",
+          "to_state": "PROCESSING",
+          "timestamp": "2015-11-01 00:00:00",
+          "time_step": 0,
+          "reason": "operation_started",
+          "event_id": "EVT_000007",
+          "job_id": "JOB_001",
+          "operation_id": "JOB_001_OP_1"
+        },
+        {
+          "machine_id": "M26",
+          "stage_id": "STAGE_1",
+          "from_state": "PROCESSING",
+          "to_state": "IDLE",
+          "timestamp": "2015-11-01 05:00:00",
+          "time_step": 5,
+          "reason": "operation_completed",
+          "event_id": "EVT_000014",
+          "job_id": "JOB_001",
+          "operation_id": "JOB_001_OP_1"
+        },
+        {
+          "machine_id": "M26",
+          "stage_id": "STAGE_1",
+          "from_state": "IDLE",
+          "to_state": "PROCESSING",
+          "timestamp": "2015-11-01 05:00:00",
+          "time_step": 5,
+          "reason": "operation_started",
+          "event_id": "EVT_000023",
+          "job_id": "JOB_003",
+          "operation_id": "JOB_003_OP_1"
+        },
+        {
+          "machine_id": "M26",
+          "stage_id": "STAGE_1",
+          "from_state": "PROCESSING",
+          "to_state": "IDLE",
+          "timestamp": "2015-11-01 10:00:00",
+          "time_step": 10,
+          "reason": "operation_completed",
+          "event_id": "EVT_000047",
+          "job_id": "JOB_003",
+          "operation_id": "JOB_003_OP_1"
+        },
+        {
+          "machine_id": "M26",
+          "stage_id": "STAGE_1",
+          "from_state": "IDLE",
+          "to_state": "FAILED",
+          "timestamp": "2015-11-02 06:00:00",
+          "time_step": 30,
+          "reason": "failure:FAIL_M26_0004",
+          "event_id": "EVT_000123",
+          "job_id": null,
+          "operation_id": null
+        },
+        {
+          "machine_id": "M26",
+          "stage_id": "STAGE_1",
+          "from_state": "FAILED",
+          "to_state": "REPAIR",
+          "timestamp": "2015-11-02 06:00:00",
+          "time_step": 30,
+          "reason": "repair_started",
+          "event_id": "EVT_000126",
+          "job_id": null,
+          "operation_id": null
+        },
+        {
+          "machine_id": "M26",
+          "stage_id": "STAGE_1",
+          "from_state": "REPAIR",
+          "to_state": "IDLE",
+          "timestamp": "2015-11-02 10:00:00",
+          "time_step": 34,
+          "reason": "repair_completed",
+          "event_id": "EVT_000129",
+          "job_id": null,
+          "operation_id": null
+        }
+      ],
+      "current_job_id": null,
+      "current_operation_id": null,
+      "processing_progress": 0.0,
+      "downtime_hours": 4.0,
+      "planned_maintenance_downtime_hours": 0.0,
+      "unexpected_failure_downtime_hours": 4.0,
+      "processing_time_hours": 10.0,
+      "idle_time_hours": 34.0,
+      "utilization": 0.208333,
+      "position_3d": {
+        "x": 0.0,
+        "y": 4.0,
+        "z": 0.0
+      }
+    },
+    {
+      "machine_id": "M43",
+      "stage_id": "STAGE_2",
+      "current_state": "IDLE",
+      "state_history": [
+        {
+          "machine_id": "M43",
+          "stage_id": "STAGE_2",
+          "from_state": "IDLE",
+          "to_state": "PROCESSING",
+          "timestamp": "2015-11-01 05:00:00",
+          "time_step": 5,
+          "reason": "operation_started",
+          "event_id": "EVT_000020",
+          "job_id": "JOB_001",
+          "operation_id": "JOB_001_OP_2"
+        },
+        {
+          "machine_id": "M43",
+          "stage_id": "STAGE_2",
+          "from_state": "PROCESSING",
+          "to_state": "IDLE",
+          "timestamp": "2015-11-01 09:00:00",
+          "time_step": 9,
+          "reason": "operation_completed",
+          "event_id": "EVT_000034",
+          "job_id": "JOB_001",
+          "operation_id": "JOB_001_OP_2"
+        },
+        {
+          "machine_id": "M43",
+          "stage_id": "STAGE_2",
+          "from_state": "IDLE",
+          "to_state": "PROCESSING",
+          "timestamp": "2015-11-01 13:00:00",
+          "time_step": 13,
+          "reason": "operation_started",
+          "event_id": "EVT_000068",
+          "job_id": "JOB_002",
+          "operation_id": "JOB_002_OP_2"
+        },
+        {
+          "machine_id": "M43",
+          "stage_id": "STAGE_2",
+          "from_state": "PROCESSING",
+          "to_state": "IDLE",
+          "timestamp": "2015-11-01 17:00:00",
+          "time_step": 17,
+          "reason": "operation_completed",
+          "event_id": "EVT_000084",
+          "job_id": "JOB_002",
+          "operation_id": "JOB_002_OP_2"
+        },
+        {
+          "machine_id": "M43",
+          "stage_id": "STAGE_2",
+          "from_state": "IDLE",
+          "to_state": "PROCESSING",
+          "timestamp": "2015-11-01 18:00:00",
+          "time_step": 18,
+          "reason": "operation_started",
+          "event_id": "EVT_000104",
+          "job_id": "JOB_004",
+          "operation_id": "JOB_004_OP_2"
+        },
+        {
+          "machine_id": "M43",
+          "stage_id": "STAGE_2",
+          "from_state": "PROCESSING",
+          "to_state": "IDLE",
+          "timestamp": "2015-11-01 22:00:00",
+          "time_step": 22,
+          "reason": "operation_completed",
+          "event_id": "EVT_000110",
+          "job_id": "JOB_004",
+          "operation_id": "JOB_004_OP_2"
+        },
+        {
+          "machine_id": "M43",
+          "stage_id": "STAGE_2",
+          "from_state": "IDLE",
+          "to_state": "FAILED",
+          "timestamp": "2015-11-02 06:00:00",
+          "time_step": 30,
+          "reason": "failure:FAIL_M43_0005",
+          "event_id": "EVT_000124",
+          "job_id": null,
+          "operation_id": null
+        },
+        {
+          "machine_id": "M43",
+          "stage_id": "STAGE_2",
+          "from_state": "FAILED",
+          "to_state": "REPAIR",
+          "timestamp": "2015-11-02 06:00:00",
+          "time_step": 30,
+          "reason": "repair_started",
+          "event_id": "EVT_000127",
+          "job_id": null,
+          "operation_id": null
+        },
+        {
+          "machine_id": "M43",
+          "stage_id": "STAGE_2",
+          "from_state": "REPAIR",
+          "to_state": "IDLE",
+          "timestamp": "2015-11-02 10:00:00",
+          "time_step": 34,
+          "reason": "repair_completed",
+          "event_id": "EVT_000130",
+          "job_id": null,
+          "operation_id": null
+        }
+      ],
+      "current_job_id": null,
+      "current_operation_id": null,
+      "processing_progress": 0.0,
+      "downtime_hours": 4.0,
+      "planned_maintenance_downtime_hours": 0.0,
+      "unexpected_failure_downtime_hours": 4.0,
+      "processing_time_hours": 12.0,
+      "idle_time_hours": 32.0,
+      "utilization": 0.25,
+      "position_3d": {
+        "x": 10.0,
+        "y": 4.0,
+        "z": 0.0
+      }
+    },
+    {
+      "machine_id": "M78",
+      "stage_id": "STAGE_3",
+      "current_state": "IDLE",
+      "state_history": [
+        {
+          "machine_id": "M78",
+          "stage_id": "STAGE_3",
+          "from_state": "IDLE",
+          "to_state": "PROCESSING",
+          "timestamp": "2015-11-01 09:00:00",
+          "time_step": 9,
+          "reason": "operation_started",
+          "event_id": "EVT_000040",
+          "job_id": "JOB_001",
+          "operation_id": "JOB_001_OP_3"
+        },
+        {
+          "machine_id": "M78",
+          "stage_id": "STAGE_3",
+          "from_state": "PROCESSING",
+          "to_state": "IDLE",
+          "timestamp": "2015-11-01 12:00:00",
+          "time_step": 12,
+          "reason": "operation_completed",
+          "event_id": "EVT_000055",
+          "job_id": "JOB_001",
+          "operation_id": "JOB_001_OP_3"
+        },
+        {
+          "machine_id": "M78",
+          "stage_id": "STAGE_3",
+          "from_state": "IDLE",
+          "to_state": "PROCESSING",
+          "timestamp": "2015-11-01 17:00:00",
+          "time_step": 17,
+          "reason": "operation_started",
+          "event_id": "EVT_000093",
+          "job_id": "JOB_002",
+          "operation_id": "JOB_002_OP_3"
+        },
+        {
+          "machine_id": "M78",
+          "stage_id": "STAGE_3",
+          "from_state": "PROCESSING",
+          "to_state": "IDLE",
+          "timestamp": "2015-11-01 20:00:00",
+          "time_step": 20,
+          "reason": "operation_completed",
+          "event_id": "EVT_000107",
+          "job_id": "JOB_002",
+          "operation_id": "JOB_002_OP_3"
+        },
+        {
+          "machine_id": "M78",
+          "stage_id": "STAGE_3",
+          "from_state": "IDLE",
+          "to_state": "PROCESSING",
+          "timestamp": "2015-11-01 22:00:00",
+          "time_step": 22,
+          "reason": "operation_started",
+          "event_id": "EVT_000116",
+          "job_id": "JOB_004",
+          "operation_id": "JOB_004_OP_3"
+        },
+        {
+          "machine_id": "M78",
+          "stage_id": "STAGE_3",
+          "from_state": "PROCESSING",
+          "to_state": "IDLE",
+          "timestamp": "2015-11-02 01:00:00",
+          "time_step": 25,
+          "reason": "operation_completed",
+          "event_id": "EVT_000120",
+          "job_id": "JOB_004",
+          "operation_id": "JOB_004_OP_3"
+        },
+        {
+          "machine_id": "M78",
+          "stage_id": "STAGE_3",
+          "from_state": "IDLE",
+          "to_state": "FAILED",
+          "timestamp": "2015-11-02 06:00:00",
+          "time_step": 30,
+          "reason": "failure:FAIL_M78_0006",
+          "event_id": "EVT_000125",
+          "job_id": null,
+          "operation_id": null
+        },
+        {
+          "machine_id": "M78",
+          "stage_id": "STAGE_3",
+          "from_state": "FAILED",
+          "to_state": "REPAIR",
+          "timestamp": "2015-11-02 06:00:00",
+          "time_step": 30,
+          "reason": "repair_started",
+          "event_id": "EVT_000128",
+          "job_id": null,
+          "operation_id": null
+        },
+        {
+          "machine_id": "M78",
+          "stage_id": "STAGE_3",
+          "from_state": "REPAIR",
+          "to_state": "IDLE",
+          "timestamp": "2015-11-02 10:00:00",
+          "time_step": 34,
+          "reason": "repair_completed",
+          "event_id": "EVT_000131",
+          "job_id": null,
+          "operation_id": null
+        }
+      ],
+      "current_job_id": null,
+      "current_operation_id": null,
+      "processing_progress": 0.0,
+      "downtime_hours": 4.0,
+      "planned_maintenance_downtime_hours": 0.0,
+      "unexpected_failure_downtime_hours": 4.0,
+      "processing_time_hours": 9.0,
+      "idle_time_hours": 35.0,
+      "utilization": 0.1875,
+      "position_3d": {
+        "x": 20.0,
+        "y": 4.0,
+        "z": 0.0
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "job_id": "JOB_001",
+      "product_id": "PROD_1",
+      "current_operation_id": null,
+      "current_stage_id": "STAGE_3",
+      "assigned_machine_id": null,
+      "job_status": "COMPLETED",
+      "completed": true,
+      "processing_progress": 1.0,
+      "completed_operations": 3,
+      "total_operations": 3,
+      "planned_end_time": "2015-11-01 12:00:00",
+      "delay_hours": 0.0,
+      "delay_reasons": [],
+      "completion_timestamp": "2015-11-01 12:00:00"
+    },
+    {
+      "job_id": "JOB_002",
+      "product_id": "PROD_2",
+      "current_operation_id": null,
+      "current_stage_id": "STAGE_3",
+      "assigned_machine_id": null,
+      "job_status": "COMPLETED",
+      "completed": true,
+      "processing_progress": 1.0,
+      "completed_operations": 3,
+      "total_operations": 3,
+      "planned_end_time": "2015-11-01 16:00:00",
+      "delay_hours": 4.0,
+      "delay_reasons": [
+        "failure:FAIL_M15_0001",
+        "shortage:JOB_002_OP_2",
+        "op:JOB_002_OP_1",
+        "shortage:JOB_002_OP_3"
+      ],
+      "completion_timestamp": "2015-11-01 20:00:00"
+    },
+    {
+      "job_id": "JOB_003",
+      "product_id": "PROD_1",
+      "current_operation_id": null,
+      "current_stage_id": "STAGE_3",
+      "assigned_machine_id": null,
+      "job_status": "COMPLETED",
+      "completed": true,
+      "processing_progress": 1.0,
+      "completed_operations": 3,
+      "total_operations": 3,
+      "planned_end_time": "2015-11-01 17:00:00",
+      "delay_hours": 0.0,
+      "delay_reasons": [],
+      "completion_timestamp": "2015-11-01 17:00:00"
+    },
+    {
+      "job_id": "JOB_004",
+      "product_id": "PROD_2",
+      "current_operation_id": null,
+      "current_stage_id": "STAGE_3",
+      "assigned_machine_id": null,
+      "job_status": "COMPLETED",
+      "completed": true,
+      "processing_progress": 1.0,
+      "completed_operations": 3,
+      "total_operations": 3,
+      "planned_end_time": "2015-11-01 21:00:00",
+      "delay_hours": 4.0,
+      "delay_reasons": [
+        "shortage:JOB_004_OP_2",
+        "op:JOB_004_OP_1",
+        "shortage:JOB_004_OP_3"
+      ],
+      "completion_timestamp": "2015-11-02 01:00:00"
+    }
+  ],
+  "materials": [
+    {
+      "stage_id": "STAGE_1",
+      "buffer_id": "BUF_RAW_TO_STAGE_1",
+      "material_quantity": 46,
+      "wip_quantity": 0,
+      "buffer_capacity": 50,
+      "material_movement_event_ids": [
+        "EVT_000005",
+        "EVT_000011",
+        "EVT_000021",
+        "EVT_000069"
+      ],
+      "shortage_event_ids": []
+    },
+    {
+      "stage_id": "STAGE_2",
+      "buffer_id": "BUF_STAGE_1_TO_2",
+      "material_quantity": 0,
+      "wip_quantity": 0,
+      "buffer_capacity": 3,
+      "material_movement_event_ids": [
+        "EVT_000015",
+        "EVT_000018",
+        "EVT_000048",
+        "EVT_000052",
+        "EVT_000062",
+        "EVT_000066",
+        "EVT_000095",
+        "EVT_000102"
+      ],
+      "shortage_event_ids": [
+        "EVT_000041",
+        "EVT_000082"
+      ]
+    },
+    {
+      "stage_id": "STAGE_3",
+      "buffer_id": "BUF_STAGE_2_TO_3",
+      "material_quantity": 0,
+      "wip_quantity": 0,
+      "buffer_capacity": 3,
+      "material_movement_event_ids": [
+        "EVT_000035",
+        "EVT_000038",
+        "EVT_000076",
+        "EVT_000079",
+        "EVT_000085",
+        "EVT_000091",
+        "EVT_000111",
+        "EVT_000114"
+      ],
+      "shortage_event_ids": [
+        "EVT_000072",
+        "EVT_000105"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "event_id": "EVT_000001",
+      "event_type": "MAINTENANCE_SCHEDULED",
+      "timestamp": "2015-11-01 02:00:00",
+      "time_step": 2,
+      "machine_id": "M15",
+      "job_id": null,
+      "operation_id": null,
+      "stage_id": null,
+      "related_entities": [
+        "M15",
+        "MAINT_M15_01"
+      ],
+      "description": "Scheduled maintenance MAINT_M15_01 planned for M15 (2.0h).",
+      "source": "schedule_adapter",
+      "causal_event_ids": [],
+      "metadata": {
+        "duration_hours": 2.0,
+        "serviced_components": [
+          "comp1",
+          "comp2",
+          "comp3",
+          "comp4"
+        ]
+      }
+    },
+    {
+      "event_id": "EVT_000002",
+      "event_type": "RISK_WARNING",
+      "timestamp": "2015-11-01 00:00:00",
+      "time_step": 0,
+      "machine_id": "M15",
+      "job_id": null,
+      "operation_id": null,
+      "stage_id": "STAGE_1",
+      "related_entities": [
+        "M15"
+      ],
+      "description": "Risk signal warning on M15: score=1.0000 (horizon=24h).",
+      "source": "risk_signal",
+      "causal_event_ids": [],
+      "metadata": {
+        "risk_score": 0.9999612529024638,
+        "horizon": 24,
+        "model_version": "azure-hgb-v1",
+        "signal_source": "model"
+      }
+    },
+    {
+      "event_id": "EVT_000003",
+      "event_type": "RISK_WARNING",
+      "timestamp": "2015-11-01 00:00:00",
+      "time_step": 0,
+      "machine_id": "M69",
+      "job_id": null,
+      "operation_id": null,
+      "stage_id": "STAGE_2",
+      "related_entities": [
+        "M69"
+      ],
+      "description": "Risk signal warning on M69: score=1.0000 (horizon=24h).",
+      "source": "risk_signal",
+      "causal_event_ids": [],
+      "metadata": {
+        "risk_score": 0.9999513559297886,
+        "horizon": 24,
+        "model_version": "azure-hgb-v1",
+        "signal_source": "model"
+      }
+    },
+    {
+      "event_id": "EVT_000004",
+      "event_type": "RISK_WARNING",
+      "timestamp": "2015-11-01 00:00:00",
+      "time_step": 0,
+      "machine_id": "M90",
+      "job_id": null,
+      "operation_id": null,
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "M90"
+      ],
+      "description": "Risk signal warning on M90: score=0.9999 (horizon=24h).",
+      "source": "risk_signal",
+      "causal_event_ids": [],
+      "metadata": {
+        "risk_score": 0.9999369226902928,
+        "horizon": 24,
+        "model_version": "azure-hgb-v1",
+        "signal_source": "model"
+      }
+    },
+    {
+      "event_id": "EVT_000005",
+      "event_type": "MATERIAL_MOVEMENT",
+      "timestamp": "2015-11-01 00:00:00",
+      "time_step": 0,
+      "machine_id": "M26",
+      "job_id": "JOB_001",
+      "operation_id": "JOB_001_OP_1",
+      "stage_id": "STAGE_1",
+      "related_entities": [
+        "STAGE_1",
+        "JOB_001",
+        "M26"
+      ],
+      "description": "Consumed 1 unit(s) at STAGE_1 for JOB_001_OP_1.",
+      "source": "simulator",
+      "causal_event_ids": [],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000006",
+      "event_type": "BUFFER_CHANGE",
+      "timestamp": "2015-11-01 00:00:00",
+      "time_step": 0,
+      "machine_id": null,
+      "job_id": "JOB_001",
+      "operation_id": null,
+      "stage_id": "STAGE_1",
+      "related_entities": [
+        "BUF_RAW_TO_STAGE_1",
+        "JOB_001"
+      ],
+      "description": "Buffer BUF_RAW_TO_STAGE_1 quantity changed to 49/50.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000005"
+      ],
+      "metadata": {
+        "buffer_id": "BUF_RAW_TO_STAGE_1",
+        "quantity": 49,
+        "capacity": 50
+      }
+    },
+    {
+      "event_id": "EVT_000007",
+      "event_type": "OPERATION_START",
+      "timestamp": "2015-11-01 00:00:00",
+      "time_step": 0,
+      "machine_id": "M26",
+      "job_id": "JOB_001",
+      "operation_id": "JOB_001_OP_1",
+      "stage_id": "STAGE_1",
+      "related_entities": [
+        "M26",
+        "JOB_001",
+        "JOB_001_OP_1",
+        "STAGE_1"
+      ],
+      "description": "Started JOB_001_OP_1 (job JOB_001) on M26 (remaining 5.00h).",
+      "source": "simulator",
+      "causal_event_ids": [],
+      "metadata": {
+        "nominal_duration_hours": 5.0,
+        "elapsed_work_hours": 0.0,
+        "remaining_work_hours": 5.0
+      }
+    },
+    {
+      "event_id": "EVT_000008",
+      "event_type": "MAINTENANCE_RECOMMENDED",
+      "timestamp": "2015-11-01 01:00:00",
+      "time_step": 1,
+      "machine_id": "M15",
+      "job_id": null,
+      "operation_id": null,
+      "stage_id": null,
+      "related_entities": [
+        "M15",
+        "REC_M15_01"
+      ],
+      "description": "Advisory maintenance recommendation REC_M15_01 for M15 (does not stop machine).",
+      "source": "maintenance_engine",
+      "causal_event_ids": [],
+      "metadata": {
+        "policy_reference": "advisory_risk_threshold_0.5"
+      }
+    },
+    {
+      "event_id": "EVT_000009",
+      "event_type": "MAINTENANCE_START",
+      "timestamp": "2015-11-01 02:00:00",
+      "time_step": 2,
+      "machine_id": "M15",
+      "job_id": null,
+      "operation_id": null,
+      "stage_id": "STAGE_1",
+      "related_entities": [
+        "M15",
+        "MAINT_M15_01"
+      ],
+      "description": "Planned maintenance MAINT_M15_01 started on M15 for 2.0h.",
+      "source": "maintenance_engine",
+      "causal_event_ids": [],
+      "metadata": {
+        "maintenance_id": "MAINT_M15_01",
+        "duration_hours": 2.0
+      }
+    },
+    {
+      "event_id": "EVT_000010",
+      "event_type": "MAINTENANCE_COMPLETION",
+      "timestamp": "2015-11-01 04:00:00",
+      "time_step": 4,
+      "machine_id": "M15",
+      "job_id": null,
+      "operation_id": null,
+      "stage_id": "STAGE_1",
+      "related_entities": [
+        "M15",
+        "MAINT_M15_01"
+      ],
+      "description": "Planned maintenance MAINT_M15_01 completed on M15.",
+      "source": "maintenance_engine",
+      "causal_event_ids": [
+        "EVT_000009"
+      ],
+      "metadata": {
+        "maintenance_id": "MAINT_M15_01"
+      }
+    },
+    {
+      "event_id": "EVT_000011",
+      "event_type": "MATERIAL_MOVEMENT",
+      "timestamp": "2015-11-01 04:00:00",
+      "time_step": 4,
+      "machine_id": "M15",
+      "job_id": "JOB_002",
+      "operation_id": "JOB_002_OP_1",
+      "stage_id": "STAGE_1",
+      "related_entities": [
+        "STAGE_1",
+        "JOB_002",
+        "M15"
+      ],
+      "description": "Consumed 1 unit(s) at STAGE_1 for JOB_002_OP_1.",
+      "source": "simulator",
+      "causal_event_ids": [],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000012",
+      "event_type": "BUFFER_CHANGE",
+      "timestamp": "2015-11-01 04:00:00",
+      "time_step": 4,
+      "machine_id": null,
+      "job_id": "JOB_002",
+      "operation_id": null,
+      "stage_id": "STAGE_1",
+      "related_entities": [
+        "BUF_RAW_TO_STAGE_1",
+        "JOB_002"
+      ],
+      "description": "Buffer BUF_RAW_TO_STAGE_1 quantity changed to 48/50.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000011"
+      ],
+      "metadata": {
+        "buffer_id": "BUF_RAW_TO_STAGE_1",
+        "quantity": 48,
+        "capacity": 50
+      }
+    },
+    {
+      "event_id": "EVT_000013",
+      "event_type": "OPERATION_START",
+      "timestamp": "2015-11-01 04:00:00",
+      "time_step": 4,
+      "machine_id": "M15",
+      "job_id": "JOB_002",
+      "operation_id": "JOB_002_OP_1",
+      "stage_id": "STAGE_1",
+      "related_entities": [
+        "M15",
+        "JOB_002",
+        "JOB_002_OP_1",
+        "STAGE_1"
+      ],
+      "description": "Started JOB_002_OP_1 (job JOB_002) on M15 (remaining 5.00h).",
+      "source": "simulator",
+      "causal_event_ids": [],
+      "metadata": {
+        "nominal_duration_hours": 5.0,
+        "elapsed_work_hours": 0.0,
+        "remaining_work_hours": 5.0
+      }
+    },
+    {
+      "event_id": "EVT_000014",
+      "event_type": "OPERATION_COMPLETION",
+      "timestamp": "2015-11-01 05:00:00",
+      "time_step": 5,
+      "machine_id": "M26",
+      "job_id": "JOB_001",
+      "operation_id": "JOB_001_OP_1",
+      "stage_id": "STAGE_1",
+      "related_entities": [
+        "M26",
+        "JOB_001",
+        "JOB_001_OP_1",
+        "STAGE_1"
+      ],
+      "description": "Operation JOB_001_OP_1 (job JOB_001) finished processing on M26.",
+      "source": "simulator",
+      "causal_event_ids": [],
+      "metadata": {
+        "nominal_duration_hours": 5.0,
+        "elapsed_work_hours": 5.0,
+        "remaining_work_hours": 0.0
+      }
+    },
+    {
+      "event_id": "EVT_000015",
+      "event_type": "MATERIAL_MOVEMENT",
+      "timestamp": "2015-11-01 05:00:00",
+      "time_step": 5,
+      "machine_id": "M26",
+      "job_id": "JOB_001",
+      "operation_id": "JOB_001_OP_1",
+      "stage_id": "STAGE_1",
+      "related_entities": [
+        "JOB_001",
+        "JOB_001_OP_1",
+        "STAGE_1",
+        "STAGE_2"
+      ],
+      "description": "Job JOB_001 moved 1 unit(s) from STAGE_1 to STAGE_2.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000014"
+      ],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000016",
+      "event_type": "BUFFER_CHANGE",
+      "timestamp": "2015-11-01 05:00:00",
+      "time_step": 5,
+      "machine_id": null,
+      "job_id": "JOB_001",
+      "operation_id": null,
+      "stage_id": "STAGE_2",
+      "related_entities": [
+        "BUF_STAGE_1_TO_2",
+        "JOB_001"
+      ],
+      "description": "Buffer BUF_STAGE_1_TO_2 quantity changed to 1/3.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000015"
+      ],
+      "metadata": {
+        "buffer_id": "BUF_STAGE_1_TO_2",
+        "quantity": 1,
+        "capacity": 3
+      }
+    },
+    {
+      "event_id": "EVT_000017",
+      "event_type": "JOB_MOVEMENT",
+      "timestamp": "2015-11-01 05:00:00",
+      "time_step": 5,
+      "machine_id": null,
+      "job_id": "JOB_001",
+      "operation_id": "JOB_001_OP_1",
+      "stage_id": "STAGE_2",
+      "related_entities": [
+        "JOB_001",
+        "JOB_001_OP_1"
+      ],
+      "description": "Job JOB_001 completed JOB_001_OP_1 and advanced to STAGE_2.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000015"
+      ],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000018",
+      "event_type": "MATERIAL_MOVEMENT",
+      "timestamp": "2015-11-01 05:00:00",
+      "time_step": 5,
+      "machine_id": "M43",
+      "job_id": "JOB_001",
+      "operation_id": "JOB_001_OP_2",
+      "stage_id": "STAGE_2",
+      "related_entities": [
+        "STAGE_2",
+        "JOB_001",
+        "M43"
+      ],
+      "description": "Consumed 1 unit(s) at STAGE_2 for JOB_001_OP_2.",
+      "source": "simulator",
+      "causal_event_ids": [],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000019",
+      "event_type": "BUFFER_CHANGE",
+      "timestamp": "2015-11-01 05:00:00",
+      "time_step": 5,
+      "machine_id": null,
+      "job_id": "JOB_001",
+      "operation_id": null,
+      "stage_id": "STAGE_2",
+      "related_entities": [
+        "BUF_STAGE_1_TO_2",
+        "JOB_001"
+      ],
+      "description": "Buffer BUF_STAGE_1_TO_2 quantity changed to 0/3.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000018"
+      ],
+      "metadata": {
+        "buffer_id": "BUF_STAGE_1_TO_2",
+        "quantity": 0,
+        "capacity": 3
+      }
+    },
+    {
+      "event_id": "EVT_000020",
+      "event_type": "OPERATION_START",
+      "timestamp": "2015-11-01 05:00:00",
+      "time_step": 5,
+      "machine_id": "M43",
+      "job_id": "JOB_001",
+      "operation_id": "JOB_001_OP_2",
+      "stage_id": "STAGE_2",
+      "related_entities": [
+        "M43",
+        "JOB_001",
+        "JOB_001_OP_2",
+        "STAGE_2"
+      ],
+      "description": "Started JOB_001_OP_2 (job JOB_001) on M43 (remaining 4.00h).",
+      "source": "simulator",
+      "causal_event_ids": [],
+      "metadata": {
+        "nominal_duration_hours": 4.0,
+        "elapsed_work_hours": 0.0,
+        "remaining_work_hours": 4.0
+      }
+    },
+    {
+      "event_id": "EVT_000021",
+      "event_type": "MATERIAL_MOVEMENT",
+      "timestamp": "2015-11-01 05:00:00",
+      "time_step": 5,
+      "machine_id": "M26",
+      "job_id": "JOB_003",
+      "operation_id": "JOB_003_OP_1",
+      "stage_id": "STAGE_1",
+      "related_entities": [
+        "STAGE_1",
+        "JOB_003",
+        "M26"
+      ],
+      "description": "Consumed 1 unit(s) at STAGE_1 for JOB_003_OP_1.",
+      "source": "simulator",
+      "causal_event_ids": [],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000022",
+      "event_type": "BUFFER_CHANGE",
+      "timestamp": "2015-11-01 05:00:00",
+      "time_step": 5,
+      "machine_id": null,
+      "job_id": "JOB_003",
+      "operation_id": null,
+      "stage_id": "STAGE_1",
+      "related_entities": [
+        "BUF_RAW_TO_STAGE_1",
+        "JOB_003"
+      ],
+      "description": "Buffer BUF_RAW_TO_STAGE_1 quantity changed to 47/50.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000021"
+      ],
+      "metadata": {
+        "buffer_id": "BUF_RAW_TO_STAGE_1",
+        "quantity": 47,
+        "capacity": 50
+      }
+    },
+    {
+      "event_id": "EVT_000023",
+      "event_type": "OPERATION_START",
+      "timestamp": "2015-11-01 05:00:00",
+      "time_step": 5,
+      "machine_id": "M26",
+      "job_id": "JOB_003",
+      "operation_id": "JOB_003_OP_1",
+      "stage_id": "STAGE_1",
+      "related_entities": [
+        "M26",
+        "JOB_003",
+        "JOB_003_OP_1",
+        "STAGE_1"
+      ],
+      "description": "Started JOB_003_OP_1 (job JOB_003) on M26 (remaining 5.00h).",
+      "source": "simulator",
+      "causal_event_ids": [],
+      "metadata": {
+        "nominal_duration_hours": 5.0,
+        "elapsed_work_hours": 0.0,
+        "remaining_work_hours": 5.0
+      }
+    },
+    {
+      "event_id": "EVT_000024",
+      "event_type": "MACHINE_FAILURE",
+      "timestamp": "2015-11-01 06:00:00",
+      "time_step": 6,
+      "machine_id": "M15",
+      "job_id": "JOB_002",
+      "operation_id": "JOB_002_OP_1",
+      "stage_id": "STAGE_1",
+      "related_entities": [
+        "M15",
+        "FAIL_M15_0001",
+        "JOB_002",
+        "JOB_002_OP_1"
+      ],
+      "description": "Failure FAIL_M15_0001 (comp2, comp4) occurred on M15.",
+      "source": "historical_dataset",
+      "causal_event_ids": [],
+      "metadata": {
+        "failure_id": "FAIL_M15_0001",
+        "components": [
+          "comp2",
+          "comp4"
+        ],
+        "during_simulated_maintenance": false
+      }
+    },
+    {
+      "event_id": "EVT_000025",
+      "event_type": "OPERATION_INTERRUPTED",
+      "timestamp": "2015-11-01 06:00:00",
+      "time_step": 6,
+      "machine_id": "M15",
+      "job_id": "JOB_002",
+      "operation_id": "JOB_002_OP_1",
+      "stage_id": "STAGE_1",
+      "related_entities": [
+        "M15",
+        "JOB_002",
+        "JOB_002_OP_1",
+        "STAGE_1"
+      ],
+      "description": "Operation JOB_002_OP_1 (job JOB_002) interrupted on M15 after 2.00h (restart_policy=resume_remaining).",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000024"
+      ],
+      "metadata": {
+        "worked_before_failure_hours": 2.0,
+        "remaining_work_hours": 3.0,
+        "restart_policy": "resume_remaining"
+      }
+    },
+    {
+      "event_id": "EVT_000026",
+      "event_type": "MACHINE_FAILURE",
+      "timestamp": "2015-11-01 06:00:00",
+      "time_step": 6,
+      "machine_id": "M69",
+      "job_id": null,
+      "operation_id": null,
+      "stage_id": "STAGE_2",
+      "related_entities": [
+        "M69",
+        "FAIL_M69_0002"
+      ],
+      "description": "Failure FAIL_M69_0002 (comp3) occurred on M69.",
+      "source": "historical_dataset",
+      "causal_event_ids": [],
+      "metadata": {
+        "failure_id": "FAIL_M69_0002",
+        "components": [
+          "comp3"
+        ],
+        "during_simulated_maintenance": false
+      }
+    },
+    {
+      "event_id": "EVT_000027",
+      "event_type": "MACHINE_FAILURE",
+      "timestamp": "2015-11-01 06:00:00",
+      "time_step": 6,
+      "machine_id": "M90",
+      "job_id": null,
+      "operation_id": null,
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "M90",
+        "FAIL_M90_0003"
+      ],
+      "description": "Failure FAIL_M90_0003 (comp3) occurred on M90.",
+      "source": "historical_dataset",
+      "causal_event_ids": [],
+      "metadata": {
+        "failure_id": "FAIL_M90_0003",
+        "components": [
+          "comp3"
+        ],
+        "during_simulated_maintenance": false
+      }
+    },
+    {
+      "event_id": "EVT_000028",
+      "event_type": "REPAIR_START",
+      "timestamp": "2015-11-01 06:00:00",
+      "time_step": 6,
+      "machine_id": "M15",
+      "job_id": null,
+      "operation_id": null,
+      "stage_id": "STAGE_1",
+      "related_entities": [
+        "M15"
+      ],
+      "description": "Repair started on M15 (duration 4.00h).",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000024"
+      ],
+      "metadata": {
+        "duration_hours": 4.0
+      }
+    },
+    {
+      "event_id": "EVT_000029",
+      "event_type": "REPAIR_START",
+      "timestamp": "2015-11-01 06:00:00",
+      "time_step": 6,
+      "machine_id": "M69",
+      "job_id": null,
+      "operation_id": null,
+      "stage_id": "STAGE_2",
+      "related_entities": [
+        "M69"
+      ],
+      "description": "Repair started on M69 (duration 4.00h).",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000026"
+      ],
+      "metadata": {
+        "duration_hours": 4.0
+      }
+    },
+    {
+      "event_id": "EVT_000030",
+      "event_type": "REPAIR_START",
+      "timestamp": "2015-11-01 06:00:00",
+      "time_step": 6,
+      "machine_id": "M90",
+      "job_id": null,
+      "operation_id": null,
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "M90"
+      ],
+      "description": "Repair started on M90 (duration 4.00h).",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000027"
+      ],
+      "metadata": {
+        "duration_hours": 4.0
+      }
+    },
+    {
+      "event_id": "EVT_000031",
+      "event_type": "RISK_WARNING",
+      "timestamp": "2015-11-01 06:00:00",
+      "time_step": 6,
+      "machine_id": "M26",
+      "job_id": null,
+      "operation_id": null,
+      "stage_id": "STAGE_1",
+      "related_entities": [
+        "M26"
+      ],
+      "description": "Risk signal warning on M26: score=0.9999 (horizon=24h).",
+      "source": "risk_signal",
+      "causal_event_ids": [],
+      "metadata": {
+        "risk_score": 0.9998996842341421,
+        "horizon": 24,
+        "model_version": "azure-hgb-v1",
+        "signal_source": "model"
+      }
+    },
+    {
+      "event_id": "EVT_000032",
+      "event_type": "RISK_WARNING",
+      "timestamp": "2015-11-01 06:00:00",
+      "time_step": 6,
+      "machine_id": "M43",
+      "job_id": null,
+      "operation_id": null,
+      "stage_id": "STAGE_2",
+      "related_entities": [
+        "M43"
+      ],
+      "description": "Risk signal warning on M43: score=1.0000 (horizon=24h).",
+      "source": "risk_signal",
+      "causal_event_ids": [],
+      "metadata": {
+        "risk_score": 0.9999592660385311,
+        "horizon": 24,
+        "model_version": "azure-hgb-v1",
+        "signal_source": "model"
+      }
+    },
+    {
+      "event_id": "EVT_000033",
+      "event_type": "RISK_WARNING",
+      "timestamp": "2015-11-01 06:00:00",
+      "time_step": 6,
+      "machine_id": "M78",
+      "job_id": null,
+      "operation_id": null,
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "M78"
+      ],
+      "description": "Risk signal warning on M78: score=0.9999 (horizon=24h).",
+      "source": "risk_signal",
+      "causal_event_ids": [],
+      "metadata": {
+        "risk_score": 0.9999454359744798,
+        "horizon": 24,
+        "model_version": "azure-hgb-v1",
+        "signal_source": "model"
+      }
+    },
+    {
+      "event_id": "EVT_000034",
+      "event_type": "OPERATION_COMPLETION",
+      "timestamp": "2015-11-01 09:00:00",
+      "time_step": 9,
+      "machine_id": "M43",
+      "job_id": "JOB_001",
+      "operation_id": "JOB_001_OP_2",
+      "stage_id": "STAGE_2",
+      "related_entities": [
+        "M43",
+        "JOB_001",
+        "JOB_001_OP_2",
+        "STAGE_2"
+      ],
+      "description": "Operation JOB_001_OP_2 (job JOB_001) finished processing on M43.",
+      "source": "simulator",
+      "causal_event_ids": [],
+      "metadata": {
+        "nominal_duration_hours": 4.0,
+        "elapsed_work_hours": 4.0,
+        "remaining_work_hours": 0.0
+      }
+    },
+    {
+      "event_id": "EVT_000035",
+      "event_type": "MATERIAL_MOVEMENT",
+      "timestamp": "2015-11-01 09:00:00",
+      "time_step": 9,
+      "machine_id": "M43",
+      "job_id": "JOB_001",
+      "operation_id": "JOB_001_OP_2",
+      "stage_id": "STAGE_2",
+      "related_entities": [
+        "JOB_001",
+        "JOB_001_OP_2",
+        "STAGE_2",
+        "STAGE_3"
+      ],
+      "description": "Job JOB_001 moved 1 unit(s) from STAGE_2 to STAGE_3.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000034"
+      ],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000036",
+      "event_type": "BUFFER_CHANGE",
+      "timestamp": "2015-11-01 09:00:00",
+      "time_step": 9,
+      "machine_id": null,
+      "job_id": "JOB_001",
+      "operation_id": null,
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "BUF_STAGE_2_TO_3",
+        "JOB_001"
+      ],
+      "description": "Buffer BUF_STAGE_2_TO_3 quantity changed to 1/3.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000035"
+      ],
+      "metadata": {
+        "buffer_id": "BUF_STAGE_2_TO_3",
+        "quantity": 1,
+        "capacity": 3
+      }
+    },
+    {
+      "event_id": "EVT_000037",
+      "event_type": "JOB_MOVEMENT",
+      "timestamp": "2015-11-01 09:00:00",
+      "time_step": 9,
+      "machine_id": null,
+      "job_id": "JOB_001",
+      "operation_id": "JOB_001_OP_2",
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "JOB_001",
+        "JOB_001_OP_2"
+      ],
+      "description": "Job JOB_001 completed JOB_001_OP_2 and advanced to STAGE_3.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000035"
+      ],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000038",
+      "event_type": "MATERIAL_MOVEMENT",
+      "timestamp": "2015-11-01 09:00:00",
+      "time_step": 9,
+      "machine_id": "M78",
+      "job_id": "JOB_001",
+      "operation_id": "JOB_001_OP_3",
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "STAGE_3",
+        "JOB_001",
+        "M78"
+      ],
+      "description": "Consumed 1 unit(s) at STAGE_3 for JOB_001_OP_3.",
+      "source": "simulator",
+      "causal_event_ids": [],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000039",
+      "event_type": "BUFFER_CHANGE",
+      "timestamp": "2015-11-01 09:00:00",
+      "time_step": 9,
+      "machine_id": null,
+      "job_id": "JOB_001",
+      "operation_id": null,
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "BUF_STAGE_2_TO_3",
+        "JOB_001"
+      ],
+      "description": "Buffer BUF_STAGE_2_TO_3 quantity changed to 0/3.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000038"
+      ],
+      "metadata": {
+        "buffer_id": "BUF_STAGE_2_TO_3",
+        "quantity": 0,
+        "capacity": 3
+      }
+    },
+    {
+      "event_id": "EVT_000040",
+      "event_type": "OPERATION_START",
+      "timestamp": "2015-11-01 09:00:00",
+      "time_step": 9,
+      "machine_id": "M78",
+      "job_id": "JOB_001",
+      "operation_id": "JOB_001_OP_3",
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "M78",
+        "JOB_001",
+        "JOB_001_OP_3",
+        "STAGE_3"
+      ],
+      "description": "Started JOB_001_OP_3 (job JOB_001) on M78 (remaining 3.00h).",
+      "source": "simulator",
+      "causal_event_ids": [],
+      "metadata": {
+        "nominal_duration_hours": 3.0,
+        "elapsed_work_hours": 0.0,
+        "remaining_work_hours": 3.0
+      }
+    },
+    {
+      "event_id": "EVT_000041",
+      "event_type": "MATERIAL_SHORTAGE",
+      "timestamp": "2015-11-01 09:00:00",
+      "time_step": 9,
+      "machine_id": "M43",
+      "job_id": "JOB_002",
+      "operation_id": "JOB_002_OP_2",
+      "stage_id": "STAGE_2",
+      "related_entities": [
+        "STAGE_2",
+        "JOB_002",
+        "JOB_002_OP_2",
+        "M43"
+      ],
+      "description": "Material/WIP shortage at STAGE_2 for JOB_002_OP_2 (job JOB_002); upstream predecessor delayed.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000025"
+      ],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000042",
+      "event_type": "MACHINE_IDLE_WAIT",
+      "timestamp": "2015-11-01 09:00:00",
+      "time_step": 9,
+      "machine_id": "M43",
+      "job_id": "JOB_002",
+      "operation_id": "JOB_002_OP_2",
+      "stage_id": "STAGE_2",
+      "related_entities": [
+        "M43",
+        "STAGE_2",
+        "JOB_002"
+      ],
+      "description": "Machine M43 idle waiting for upstream WIP for JOB_002_OP_2.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000041"
+      ],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000043",
+      "event_type": "PRODUCTION_DELAY",
+      "timestamp": "2015-11-01 09:00:00",
+      "time_step": 9,
+      "machine_id": "M43",
+      "job_id": "JOB_002",
+      "operation_id": "JOB_002_OP_2",
+      "stage_id": "STAGE_2",
+      "related_entities": [
+        "JOB_002",
+        "JOB_002_OP_2",
+        "STAGE_2"
+      ],
+      "description": "Downstream operation JOB_002_OP_2 delayed at STAGE_2 due to upstream shortage.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000041",
+        "EVT_000025"
+      ],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000044",
+      "event_type": "REPAIR_COMPLETION",
+      "timestamp": "2015-11-01 10:00:00",
+      "time_step": 10,
+      "machine_id": "M15",
+      "job_id": null,
+      "operation_id": null,
+      "stage_id": "STAGE_1",
+      "related_entities": [
+        "M15"
+      ],
+      "description": "Repair completed on M15; machine availability restored.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000028"
+      ],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000045",
+      "event_type": "REPAIR_COMPLETION",
+      "timestamp": "2015-11-01 10:00:00",
+      "time_step": 10,
+      "machine_id": "M69",
+      "job_id": null,
+      "operation_id": null,
+      "stage_id": "STAGE_2",
+      "related_entities": [
+        "M69"
+      ],
+      "description": "Repair completed on M69; machine availability restored.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000029"
+      ],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000046",
+      "event_type": "REPAIR_COMPLETION",
+      "timestamp": "2015-11-01 10:00:00",
+      "time_step": 10,
+      "machine_id": "M90",
+      "job_id": null,
+      "operation_id": null,
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "M90"
+      ],
+      "description": "Repair completed on M90; machine availability restored.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000030"
+      ],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000047",
+      "event_type": "OPERATION_COMPLETION",
+      "timestamp": "2015-11-01 10:00:00",
+      "time_step": 10,
+      "machine_id": "M26",
+      "job_id": "JOB_003",
+      "operation_id": "JOB_003_OP_1",
+      "stage_id": "STAGE_1",
+      "related_entities": [
+        "M26",
+        "JOB_003",
+        "JOB_003_OP_1",
+        "STAGE_1"
+      ],
+      "description": "Operation JOB_003_OP_1 (job JOB_003) finished processing on M26.",
+      "source": "simulator",
+      "causal_event_ids": [],
+      "metadata": {
+        "nominal_duration_hours": 5.0,
+        "elapsed_work_hours": 5.0,
+        "remaining_work_hours": 0.0
+      }
+    },
+    {
+      "event_id": "EVT_000048",
+      "event_type": "MATERIAL_MOVEMENT",
+      "timestamp": "2015-11-01 10:00:00",
+      "time_step": 10,
+      "machine_id": "M26",
+      "job_id": "JOB_003",
+      "operation_id": "JOB_003_OP_1",
+      "stage_id": "STAGE_1",
+      "related_entities": [
+        "JOB_003",
+        "JOB_003_OP_1",
+        "STAGE_1",
+        "STAGE_2"
+      ],
+      "description": "Job JOB_003 moved 1 unit(s) from STAGE_1 to STAGE_2.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000047"
+      ],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000049",
+      "event_type": "BUFFER_CHANGE",
+      "timestamp": "2015-11-01 10:00:00",
+      "time_step": 10,
+      "machine_id": null,
+      "job_id": "JOB_003",
+      "operation_id": null,
+      "stage_id": "STAGE_2",
+      "related_entities": [
+        "BUF_STAGE_1_TO_2",
+        "JOB_003"
+      ],
+      "description": "Buffer BUF_STAGE_1_TO_2 quantity changed to 1/3.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000048"
+      ],
+      "metadata": {
+        "buffer_id": "BUF_STAGE_1_TO_2",
+        "quantity": 1,
+        "capacity": 3
+      }
+    },
+    {
+      "event_id": "EVT_000050",
+      "event_type": "JOB_MOVEMENT",
+      "timestamp": "2015-11-01 10:00:00",
+      "time_step": 10,
+      "machine_id": null,
+      "job_id": "JOB_003",
+      "operation_id": "JOB_003_OP_1",
+      "stage_id": "STAGE_2",
+      "related_entities": [
+        "JOB_003",
+        "JOB_003_OP_1"
+      ],
+      "description": "Job JOB_003 completed JOB_003_OP_1 and advanced to STAGE_2.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000048"
+      ],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000051",
+      "event_type": "OPERATION_RESUMED",
+      "timestamp": "2015-11-01 10:00:00",
+      "time_step": 10,
+      "machine_id": "M15",
+      "job_id": "JOB_002",
+      "operation_id": "JOB_002_OP_1",
+      "stage_id": "STAGE_1",
+      "related_entities": [
+        "M15",
+        "JOB_002",
+        "JOB_002_OP_1",
+        "STAGE_1"
+      ],
+      "description": "Resumed JOB_002_OP_1 (job JOB_002) on M15 (remaining 3.00h).",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000025"
+      ],
+      "metadata": {
+        "nominal_duration_hours": 5.0,
+        "elapsed_work_hours": 2.0,
+        "remaining_work_hours": 3.0
+      }
+    },
+    {
+      "event_id": "EVT_000052",
+      "event_type": "MATERIAL_MOVEMENT",
+      "timestamp": "2015-11-01 10:00:00",
+      "time_step": 10,
+      "machine_id": "M69",
+      "job_id": "JOB_003",
+      "operation_id": "JOB_003_OP_2",
+      "stage_id": "STAGE_2",
+      "related_entities": [
+        "STAGE_2",
+        "JOB_003",
+        "M69"
+      ],
+      "description": "Consumed 1 unit(s) at STAGE_2 for JOB_003_OP_2.",
+      "source": "simulator",
+      "causal_event_ids": [],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000053",
+      "event_type": "BUFFER_CHANGE",
+      "timestamp": "2015-11-01 10:00:00",
+      "time_step": 10,
+      "machine_id": null,
+      "job_id": "JOB_003",
+      "operation_id": null,
+      "stage_id": "STAGE_2",
+      "related_entities": [
+        "BUF_STAGE_1_TO_2",
+        "JOB_003"
+      ],
+      "description": "Buffer BUF_STAGE_1_TO_2 quantity changed to 0/3.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000052"
+      ],
+      "metadata": {
+        "buffer_id": "BUF_STAGE_1_TO_2",
+        "quantity": 0,
+        "capacity": 3
+      }
+    },
+    {
+      "event_id": "EVT_000054",
+      "event_type": "OPERATION_START",
+      "timestamp": "2015-11-01 10:00:00",
+      "time_step": 10,
+      "machine_id": "M69",
+      "job_id": "JOB_003",
+      "operation_id": "JOB_003_OP_2",
+      "stage_id": "STAGE_2",
+      "related_entities": [
+        "M69",
+        "JOB_003",
+        "JOB_003_OP_2",
+        "STAGE_2"
+      ],
+      "description": "Started JOB_003_OP_2 (job JOB_003) on M69 (remaining 4.00h).",
+      "source": "simulator",
+      "causal_event_ids": [],
+      "metadata": {
+        "nominal_duration_hours": 4.0,
+        "elapsed_work_hours": 0.0,
+        "remaining_work_hours": 4.0
+      }
+    },
+    {
+      "event_id": "EVT_000055",
+      "event_type": "OPERATION_COMPLETION",
+      "timestamp": "2015-11-01 12:00:00",
+      "time_step": 12,
+      "machine_id": "M78",
+      "job_id": "JOB_001",
+      "operation_id": "JOB_001_OP_3",
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "M78",
+        "JOB_001",
+        "JOB_001_OP_3",
+        "STAGE_3"
+      ],
+      "description": "Operation JOB_001_OP_3 (job JOB_001) finished processing on M78.",
+      "source": "simulator",
+      "causal_event_ids": [],
+      "metadata": {
+        "nominal_duration_hours": 3.0,
+        "elapsed_work_hours": 3.0,
+        "remaining_work_hours": 0.0
+      }
+    },
+    {
+      "event_id": "EVT_000056",
+      "event_type": "MATERIAL_MOVEMENT",
+      "timestamp": "2015-11-01 12:00:00",
+      "time_step": 12,
+      "machine_id": "M78",
+      "job_id": "JOB_001",
+      "operation_id": "JOB_001_OP_3",
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "JOB_001",
+        "JOB_001_OP_3",
+        "STAGE_3",
+        "FINISHED_GOODS"
+      ],
+      "description": "Job JOB_001 moved 1 unit(s) from STAGE_3 to FINISHED_GOODS.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000055"
+      ],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000057",
+      "event_type": "JOB_MOVEMENT",
+      "timestamp": "2015-11-01 12:00:00",
+      "time_step": 12,
+      "machine_id": null,
+      "job_id": "JOB_001",
+      "operation_id": "JOB_001_OP_3",
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "JOB_001",
+        "JOB_001_OP_3"
+      ],
+      "description": "Job JOB_001 completed JOB_001_OP_3 and advanced to COMPLETION.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000056"
+      ],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000058",
+      "event_type": "RISK_WARNING",
+      "timestamp": "2015-11-01 12:00:00",
+      "time_step": 12,
+      "machine_id": "M26",
+      "job_id": null,
+      "operation_id": null,
+      "stage_id": "STAGE_1",
+      "related_entities": [
+        "M26"
+      ],
+      "description": "Risk signal warning on M26: score=0.9999 (horizon=24h).",
+      "source": "risk_signal",
+      "causal_event_ids": [],
+      "metadata": {
+        "risk_score": 0.99994681540023,
+        "horizon": 24,
+        "model_version": "azure-hgb-v1",
+        "signal_source": "model"
+      }
+    },
+    {
+      "event_id": "EVT_000059",
+      "event_type": "RISK_WARNING",
+      "timestamp": "2015-11-01 12:00:00",
+      "time_step": 12,
+      "machine_id": "M43",
+      "job_id": null,
+      "operation_id": null,
+      "stage_id": "STAGE_2",
+      "related_entities": [
+        "M43"
+      ],
+      "description": "Risk signal warning on M43: score=1.0000 (horizon=24h).",
+      "source": "risk_signal",
+      "causal_event_ids": [],
+      "metadata": {
+        "risk_score": 0.9999530397153957,
+        "horizon": 24,
+        "model_version": "azure-hgb-v1",
+        "signal_source": "model"
+      }
+    },
+    {
+      "event_id": "EVT_000060",
+      "event_type": "RISK_WARNING",
+      "timestamp": "2015-11-01 12:00:00",
+      "time_step": 12,
+      "machine_id": "M78",
+      "job_id": null,
+      "operation_id": null,
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "M78"
+      ],
+      "description": "Risk signal warning on M78: score=0.9999 (horizon=24h).",
+      "source": "risk_signal",
+      "causal_event_ids": [],
+      "metadata": {
+        "risk_score": 0.9999107160767409,
+        "horizon": 24,
+        "model_version": "azure-hgb-v1",
+        "signal_source": "model"
+      }
+    },
+    {
+      "event_id": "EVT_000061",
+      "event_type": "OPERATION_COMPLETION",
+      "timestamp": "2015-11-01 13:00:00",
+      "time_step": 13,
+      "machine_id": "M15",
+      "job_id": "JOB_002",
+      "operation_id": "JOB_002_OP_1",
+      "stage_id": "STAGE_1",
+      "related_entities": [
+        "M15",
+        "JOB_002",
+        "JOB_002_OP_1",
+        "STAGE_1"
+      ],
+      "description": "Operation JOB_002_OP_1 (job JOB_002) finished processing on M15.",
+      "source": "simulator",
+      "causal_event_ids": [],
+      "metadata": {
+        "nominal_duration_hours": 5.0,
+        "elapsed_work_hours": 5.0,
+        "remaining_work_hours": 0.0
+      }
+    },
+    {
+      "event_id": "EVT_000062",
+      "event_type": "MATERIAL_MOVEMENT",
+      "timestamp": "2015-11-01 13:00:00",
+      "time_step": 13,
+      "machine_id": "M15",
+      "job_id": "JOB_002",
+      "operation_id": "JOB_002_OP_1",
+      "stage_id": "STAGE_1",
+      "related_entities": [
+        "JOB_002",
+        "JOB_002_OP_1",
+        "STAGE_1",
+        "STAGE_2"
+      ],
+      "description": "Job JOB_002 moved 1 unit(s) from STAGE_1 to STAGE_2.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000061"
+      ],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000063",
+      "event_type": "BUFFER_CHANGE",
+      "timestamp": "2015-11-01 13:00:00",
+      "time_step": 13,
+      "machine_id": null,
+      "job_id": "JOB_002",
+      "operation_id": null,
+      "stage_id": "STAGE_2",
+      "related_entities": [
+        "BUF_STAGE_1_TO_2",
+        "JOB_002"
+      ],
+      "description": "Buffer BUF_STAGE_1_TO_2 quantity changed to 1/3.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000062"
+      ],
+      "metadata": {
+        "buffer_id": "BUF_STAGE_1_TO_2",
+        "quantity": 1,
+        "capacity": 3
+      }
+    },
+    {
+      "event_id": "EVT_000064",
+      "event_type": "JOB_MOVEMENT",
+      "timestamp": "2015-11-01 13:00:00",
+      "time_step": 13,
+      "machine_id": null,
+      "job_id": "JOB_002",
+      "operation_id": "JOB_002_OP_1",
+      "stage_id": "STAGE_2",
+      "related_entities": [
+        "JOB_002",
+        "JOB_002_OP_1"
+      ],
+      "description": "Job JOB_002 completed JOB_002_OP_1 and advanced to STAGE_2.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000062"
+      ],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000065",
+      "event_type": "PRODUCTION_DELAY",
+      "timestamp": "2015-11-01 13:00:00",
+      "time_step": 13,
+      "machine_id": "M15",
+      "job_id": "JOB_002",
+      "operation_id": "JOB_002_OP_1",
+      "stage_id": "STAGE_1",
+      "related_entities": [
+        "JOB_002",
+        "JOB_002_OP_1",
+        "STAGE_1"
+      ],
+      "description": "Operation JOB_002_OP_1 (job JOB_002) finished 4.00h after planned end.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000025"
+      ],
+      "metadata": {
+        "delay_hours": 4.0
+      }
+    },
+    {
+      "event_id": "EVT_000066",
+      "event_type": "MATERIAL_MOVEMENT",
+      "timestamp": "2015-11-01 13:00:00",
+      "time_step": 13,
+      "machine_id": "M43",
+      "job_id": "JOB_002",
+      "operation_id": "JOB_002_OP_2",
+      "stage_id": "STAGE_2",
+      "related_entities": [
+        "STAGE_2",
+        "JOB_002",
+        "M43"
+      ],
+      "description": "Consumed 1 unit(s) at STAGE_2 for JOB_002_OP_2.",
+      "source": "simulator",
+      "causal_event_ids": [],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000067",
+      "event_type": "BUFFER_CHANGE",
+      "timestamp": "2015-11-01 13:00:00",
+      "time_step": 13,
+      "machine_id": null,
+      "job_id": "JOB_002",
+      "operation_id": null,
+      "stage_id": "STAGE_2",
+      "related_entities": [
+        "BUF_STAGE_1_TO_2",
+        "JOB_002"
+      ],
+      "description": "Buffer BUF_STAGE_1_TO_2 quantity changed to 0/3.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000066"
+      ],
+      "metadata": {
+        "buffer_id": "BUF_STAGE_1_TO_2",
+        "quantity": 0,
+        "capacity": 3
+      }
+    },
+    {
+      "event_id": "EVT_000068",
+      "event_type": "OPERATION_START",
+      "timestamp": "2015-11-01 13:00:00",
+      "time_step": 13,
+      "machine_id": "M43",
+      "job_id": "JOB_002",
+      "operation_id": "JOB_002_OP_2",
+      "stage_id": "STAGE_2",
+      "related_entities": [
+        "M43",
+        "JOB_002",
+        "JOB_002_OP_2",
+        "STAGE_2"
+      ],
+      "description": "Started JOB_002_OP_2 (job JOB_002) on M43 (remaining 4.00h).",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000065"
+      ],
+      "metadata": {
+        "nominal_duration_hours": 4.0,
+        "elapsed_work_hours": 0.0,
+        "remaining_work_hours": 4.0
+      }
+    },
+    {
+      "event_id": "EVT_000069",
+      "event_type": "MATERIAL_MOVEMENT",
+      "timestamp": "2015-11-01 13:00:00",
+      "time_step": 13,
+      "machine_id": "M15",
+      "job_id": "JOB_004",
+      "operation_id": "JOB_004_OP_1",
+      "stage_id": "STAGE_1",
+      "related_entities": [
+        "STAGE_1",
+        "JOB_004",
+        "M15"
+      ],
+      "description": "Consumed 1 unit(s) at STAGE_1 for JOB_004_OP_1.",
+      "source": "simulator",
+      "causal_event_ids": [],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000070",
+      "event_type": "BUFFER_CHANGE",
+      "timestamp": "2015-11-01 13:00:00",
+      "time_step": 13,
+      "machine_id": null,
+      "job_id": "JOB_004",
+      "operation_id": null,
+      "stage_id": "STAGE_1",
+      "related_entities": [
+        "BUF_RAW_TO_STAGE_1",
+        "JOB_004"
+      ],
+      "description": "Buffer BUF_RAW_TO_STAGE_1 quantity changed to 46/50.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000069"
+      ],
+      "metadata": {
+        "buffer_id": "BUF_RAW_TO_STAGE_1",
+        "quantity": 46,
+        "capacity": 50
+      }
+    },
+    {
+      "event_id": "EVT_000071",
+      "event_type": "OPERATION_START",
+      "timestamp": "2015-11-01 13:00:00",
+      "time_step": 13,
+      "machine_id": "M15",
+      "job_id": "JOB_004",
+      "operation_id": "JOB_004_OP_1",
+      "stage_id": "STAGE_1",
+      "related_entities": [
+        "M15",
+        "JOB_004",
+        "JOB_004_OP_1",
+        "STAGE_1"
+      ],
+      "description": "Started JOB_004_OP_1 (job JOB_004) on M15 (remaining 5.00h).",
+      "source": "simulator",
+      "causal_event_ids": [],
+      "metadata": {
+        "nominal_duration_hours": 5.0,
+        "elapsed_work_hours": 0.0,
+        "remaining_work_hours": 5.0
+      }
+    },
+    {
+      "event_id": "EVT_000072",
+      "event_type": "MATERIAL_SHORTAGE",
+      "timestamp": "2015-11-01 13:00:00",
+      "time_step": 13,
+      "machine_id": "M78",
+      "job_id": "JOB_002",
+      "operation_id": "JOB_002_OP_3",
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "STAGE_3",
+        "JOB_002",
+        "JOB_002_OP_3",
+        "M78"
+      ],
+      "description": "Material/WIP shortage at STAGE_3 for JOB_002_OP_3 (job JOB_002); upstream predecessor delayed.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000043"
+      ],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000073",
+      "event_type": "MACHINE_IDLE_WAIT",
+      "timestamp": "2015-11-01 13:00:00",
+      "time_step": 13,
+      "machine_id": "M78",
+      "job_id": "JOB_002",
+      "operation_id": "JOB_002_OP_3",
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "M78",
+        "STAGE_3",
+        "JOB_002"
+      ],
+      "description": "Machine M78 idle waiting for upstream WIP for JOB_002_OP_3.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000072"
+      ],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000074",
+      "event_type": "PRODUCTION_DELAY",
+      "timestamp": "2015-11-01 13:00:00",
+      "time_step": 13,
+      "machine_id": "M78",
+      "job_id": "JOB_002",
+      "operation_id": "JOB_002_OP_3",
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "JOB_002",
+        "JOB_002_OP_3",
+        "STAGE_3"
+      ],
+      "description": "Downstream operation JOB_002_OP_3 delayed at STAGE_3 due to upstream shortage.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000072",
+        "EVT_000043"
+      ],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000075",
+      "event_type": "OPERATION_COMPLETION",
+      "timestamp": "2015-11-01 14:00:00",
+      "time_step": 14,
+      "machine_id": "M69",
+      "job_id": "JOB_003",
+      "operation_id": "JOB_003_OP_2",
+      "stage_id": "STAGE_2",
+      "related_entities": [
+        "M69",
+        "JOB_003",
+        "JOB_003_OP_2",
+        "STAGE_2"
+      ],
+      "description": "Operation JOB_003_OP_2 (job JOB_003) finished processing on M69.",
+      "source": "simulator",
+      "causal_event_ids": [],
+      "metadata": {
+        "nominal_duration_hours": 4.0,
+        "elapsed_work_hours": 4.0,
+        "remaining_work_hours": 0.0
+      }
+    },
+    {
+      "event_id": "EVT_000076",
+      "event_type": "MATERIAL_MOVEMENT",
+      "timestamp": "2015-11-01 14:00:00",
+      "time_step": 14,
+      "machine_id": "M69",
+      "job_id": "JOB_003",
+      "operation_id": "JOB_003_OP_2",
+      "stage_id": "STAGE_2",
+      "related_entities": [
+        "JOB_003",
+        "JOB_003_OP_2",
+        "STAGE_2",
+        "STAGE_3"
+      ],
+      "description": "Job JOB_003 moved 1 unit(s) from STAGE_2 to STAGE_3.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000075"
+      ],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000077",
+      "event_type": "BUFFER_CHANGE",
+      "timestamp": "2015-11-01 14:00:00",
+      "time_step": 14,
+      "machine_id": null,
+      "job_id": "JOB_003",
+      "operation_id": null,
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "BUF_STAGE_2_TO_3",
+        "JOB_003"
+      ],
+      "description": "Buffer BUF_STAGE_2_TO_3 quantity changed to 1/3.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000076"
+      ],
+      "metadata": {
+        "buffer_id": "BUF_STAGE_2_TO_3",
+        "quantity": 1,
+        "capacity": 3
+      }
+    },
+    {
+      "event_id": "EVT_000078",
+      "event_type": "JOB_MOVEMENT",
+      "timestamp": "2015-11-01 14:00:00",
+      "time_step": 14,
+      "machine_id": null,
+      "job_id": "JOB_003",
+      "operation_id": "JOB_003_OP_2",
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "JOB_003",
+        "JOB_003_OP_2"
+      ],
+      "description": "Job JOB_003 completed JOB_003_OP_2 and advanced to STAGE_3.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000076"
+      ],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000079",
+      "event_type": "MATERIAL_MOVEMENT",
+      "timestamp": "2015-11-01 14:00:00",
+      "time_step": 14,
+      "machine_id": "M90",
+      "job_id": "JOB_003",
+      "operation_id": "JOB_003_OP_3",
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "STAGE_3",
+        "JOB_003",
+        "M90"
+      ],
+      "description": "Consumed 1 unit(s) at STAGE_3 for JOB_003_OP_3.",
+      "source": "simulator",
+      "causal_event_ids": [],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000080",
+      "event_type": "BUFFER_CHANGE",
+      "timestamp": "2015-11-01 14:00:00",
+      "time_step": 14,
+      "machine_id": null,
+      "job_id": "JOB_003",
+      "operation_id": null,
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "BUF_STAGE_2_TO_3",
+        "JOB_003"
+      ],
+      "description": "Buffer BUF_STAGE_2_TO_3 quantity changed to 0/3.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000079"
+      ],
+      "metadata": {
+        "buffer_id": "BUF_STAGE_2_TO_3",
+        "quantity": 0,
+        "capacity": 3
+      }
+    },
+    {
+      "event_id": "EVT_000081",
+      "event_type": "OPERATION_START",
+      "timestamp": "2015-11-01 14:00:00",
+      "time_step": 14,
+      "machine_id": "M90",
+      "job_id": "JOB_003",
+      "operation_id": "JOB_003_OP_3",
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "M90",
+        "JOB_003",
+        "JOB_003_OP_3",
+        "STAGE_3"
+      ],
+      "description": "Started JOB_003_OP_3 (job JOB_003) on M90 (remaining 3.00h).",
+      "source": "simulator",
+      "causal_event_ids": [],
+      "metadata": {
+        "nominal_duration_hours": 3.0,
+        "elapsed_work_hours": 0.0,
+        "remaining_work_hours": 3.0
+      }
+    },
+    {
+      "event_id": "EVT_000082",
+      "event_type": "MATERIAL_SHORTAGE",
+      "timestamp": "2015-11-01 14:00:00",
+      "time_step": 14,
+      "machine_id": "M43",
+      "job_id": "JOB_004",
+      "operation_id": "JOB_004_OP_2",
+      "stage_id": "STAGE_2",
+      "related_entities": [
+        "STAGE_2",
+        "JOB_004",
+        "JOB_004_OP_2",
+        "M43"
+      ],
+      "description": "Material/WIP shortage at STAGE_2 for JOB_004_OP_2 (job JOB_004); upstream predecessor delayed.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000024"
+      ],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000083",
+      "event_type": "PRODUCTION_DELAY",
+      "timestamp": "2015-11-01 14:00:00",
+      "time_step": 14,
+      "machine_id": "M43",
+      "job_id": "JOB_004",
+      "operation_id": "JOB_004_OP_2",
+      "stage_id": "STAGE_2",
+      "related_entities": [
+        "JOB_004",
+        "JOB_004_OP_2",
+        "STAGE_2"
+      ],
+      "description": "Downstream operation JOB_004_OP_2 delayed at STAGE_2 due to upstream shortage.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000082",
+        "EVT_000024"
+      ],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000084",
+      "event_type": "OPERATION_COMPLETION",
+      "timestamp": "2015-11-01 17:00:00",
+      "time_step": 17,
+      "machine_id": "M43",
+      "job_id": "JOB_002",
+      "operation_id": "JOB_002_OP_2",
+      "stage_id": "STAGE_2",
+      "related_entities": [
+        "M43",
+        "JOB_002",
+        "JOB_002_OP_2",
+        "STAGE_2"
+      ],
+      "description": "Operation JOB_002_OP_2 (job JOB_002) finished processing on M43.",
+      "source": "simulator",
+      "causal_event_ids": [],
+      "metadata": {
+        "nominal_duration_hours": 4.0,
+        "elapsed_work_hours": 4.0,
+        "remaining_work_hours": 0.0
+      }
+    },
+    {
+      "event_id": "EVT_000085",
+      "event_type": "MATERIAL_MOVEMENT",
+      "timestamp": "2015-11-01 17:00:00",
+      "time_step": 17,
+      "machine_id": "M43",
+      "job_id": "JOB_002",
+      "operation_id": "JOB_002_OP_2",
+      "stage_id": "STAGE_2",
+      "related_entities": [
+        "JOB_002",
+        "JOB_002_OP_2",
+        "STAGE_2",
+        "STAGE_3"
+      ],
+      "description": "Job JOB_002 moved 1 unit(s) from STAGE_2 to STAGE_3.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000084"
+      ],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000086",
+      "event_type": "BUFFER_CHANGE",
+      "timestamp": "2015-11-01 17:00:00",
+      "time_step": 17,
+      "machine_id": null,
+      "job_id": "JOB_002",
+      "operation_id": null,
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "BUF_STAGE_2_TO_3",
+        "JOB_002"
+      ],
+      "description": "Buffer BUF_STAGE_2_TO_3 quantity changed to 1/3.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000085"
+      ],
+      "metadata": {
+        "buffer_id": "BUF_STAGE_2_TO_3",
+        "quantity": 1,
+        "capacity": 3
+      }
+    },
+    {
+      "event_id": "EVT_000087",
+      "event_type": "JOB_MOVEMENT",
+      "timestamp": "2015-11-01 17:00:00",
+      "time_step": 17,
+      "machine_id": null,
+      "job_id": "JOB_002",
+      "operation_id": "JOB_002_OP_2",
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "JOB_002",
+        "JOB_002_OP_2"
+      ],
+      "description": "Job JOB_002 completed JOB_002_OP_2 and advanced to STAGE_3.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000085"
+      ],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000088",
+      "event_type": "OPERATION_COMPLETION",
+      "timestamp": "2015-11-01 17:00:00",
+      "time_step": 17,
+      "machine_id": "M90",
+      "job_id": "JOB_003",
+      "operation_id": "JOB_003_OP_3",
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "M90",
+        "JOB_003",
+        "JOB_003_OP_3",
+        "STAGE_3"
+      ],
+      "description": "Operation JOB_003_OP_3 (job JOB_003) finished processing on M90.",
+      "source": "simulator",
+      "causal_event_ids": [],
+      "metadata": {
+        "nominal_duration_hours": 3.0,
+        "elapsed_work_hours": 3.0,
+        "remaining_work_hours": 0.0
+      }
+    },
+    {
+      "event_id": "EVT_000089",
+      "event_type": "MATERIAL_MOVEMENT",
+      "timestamp": "2015-11-01 17:00:00",
+      "time_step": 17,
+      "machine_id": "M90",
+      "job_id": "JOB_003",
+      "operation_id": "JOB_003_OP_3",
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "JOB_003",
+        "JOB_003_OP_3",
+        "STAGE_3",
+        "FINISHED_GOODS"
+      ],
+      "description": "Job JOB_003 moved 1 unit(s) from STAGE_3 to FINISHED_GOODS.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000088"
+      ],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000090",
+      "event_type": "JOB_MOVEMENT",
+      "timestamp": "2015-11-01 17:00:00",
+      "time_step": 17,
+      "machine_id": null,
+      "job_id": "JOB_003",
+      "operation_id": "JOB_003_OP_3",
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "JOB_003",
+        "JOB_003_OP_3"
+      ],
+      "description": "Job JOB_003 completed JOB_003_OP_3 and advanced to COMPLETION.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000089"
+      ],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000091",
+      "event_type": "MATERIAL_MOVEMENT",
+      "timestamp": "2015-11-01 17:00:00",
+      "time_step": 17,
+      "machine_id": "M78",
+      "job_id": "JOB_002",
+      "operation_id": "JOB_002_OP_3",
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "STAGE_3",
+        "JOB_002",
+        "M78"
+      ],
+      "description": "Consumed 1 unit(s) at STAGE_3 for JOB_002_OP_3.",
+      "source": "simulator",
+      "causal_event_ids": [],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000092",
+      "event_type": "BUFFER_CHANGE",
+      "timestamp": "2015-11-01 17:00:00",
+      "time_step": 17,
+      "machine_id": null,
+      "job_id": "JOB_002",
+      "operation_id": null,
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "BUF_STAGE_2_TO_3",
+        "JOB_002"
+      ],
+      "description": "Buffer BUF_STAGE_2_TO_3 quantity changed to 0/3.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000091"
+      ],
+      "metadata": {
+        "buffer_id": "BUF_STAGE_2_TO_3",
+        "quantity": 0,
+        "capacity": 3
+      }
+    },
+    {
+      "event_id": "EVT_000093",
+      "event_type": "OPERATION_START",
+      "timestamp": "2015-11-01 17:00:00",
+      "time_step": 17,
+      "machine_id": "M78",
+      "job_id": "JOB_002",
+      "operation_id": "JOB_002_OP_3",
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "M78",
+        "JOB_002",
+        "JOB_002_OP_3",
+        "STAGE_3"
+      ],
+      "description": "Started JOB_002_OP_3 (job JOB_002) on M78 (remaining 3.00h).",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000043"
+      ],
+      "metadata": {
+        "nominal_duration_hours": 3.0,
+        "elapsed_work_hours": 0.0,
+        "remaining_work_hours": 3.0
+      }
+    },
+    {
+      "event_id": "EVT_000094",
+      "event_type": "OPERATION_COMPLETION",
+      "timestamp": "2015-11-01 18:00:00",
+      "time_step": 18,
+      "machine_id": "M15",
+      "job_id": "JOB_004",
+      "operation_id": "JOB_004_OP_1",
+      "stage_id": "STAGE_1",
+      "related_entities": [
+        "M15",
+        "JOB_004",
+        "JOB_004_OP_1",
+        "STAGE_1"
+      ],
+      "description": "Operation JOB_004_OP_1 (job JOB_004) finished processing on M15.",
+      "source": "simulator",
+      "causal_event_ids": [],
+      "metadata": {
+        "nominal_duration_hours": 5.0,
+        "elapsed_work_hours": 5.0,
+        "remaining_work_hours": 0.0
+      }
+    },
+    {
+      "event_id": "EVT_000095",
+      "event_type": "MATERIAL_MOVEMENT",
+      "timestamp": "2015-11-01 18:00:00",
+      "time_step": 18,
+      "machine_id": "M15",
+      "job_id": "JOB_004",
+      "operation_id": "JOB_004_OP_1",
+      "stage_id": "STAGE_1",
+      "related_entities": [
+        "JOB_004",
+        "JOB_004_OP_1",
+        "STAGE_1",
+        "STAGE_2"
+      ],
+      "description": "Job JOB_004 moved 1 unit(s) from STAGE_1 to STAGE_2.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000094"
+      ],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000096",
+      "event_type": "BUFFER_CHANGE",
+      "timestamp": "2015-11-01 18:00:00",
+      "time_step": 18,
+      "machine_id": null,
+      "job_id": "JOB_004",
+      "operation_id": null,
+      "stage_id": "STAGE_2",
+      "related_entities": [
+        "BUF_STAGE_1_TO_2",
+        "JOB_004"
+      ],
+      "description": "Buffer BUF_STAGE_1_TO_2 quantity changed to 1/3.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000095"
+      ],
+      "metadata": {
+        "buffer_id": "BUF_STAGE_1_TO_2",
+        "quantity": 1,
+        "capacity": 3
+      }
+    },
+    {
+      "event_id": "EVT_000097",
+      "event_type": "JOB_MOVEMENT",
+      "timestamp": "2015-11-01 18:00:00",
+      "time_step": 18,
+      "machine_id": null,
+      "job_id": "JOB_004",
+      "operation_id": "JOB_004_OP_1",
+      "stage_id": "STAGE_2",
+      "related_entities": [
+        "JOB_004",
+        "JOB_004_OP_1"
+      ],
+      "description": "Job JOB_004 completed JOB_004_OP_1 and advanced to STAGE_2.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000095"
+      ],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000098",
+      "event_type": "PRODUCTION_DELAY",
+      "timestamp": "2015-11-01 18:00:00",
+      "time_step": 18,
+      "machine_id": "M15",
+      "job_id": "JOB_004",
+      "operation_id": "JOB_004_OP_1",
+      "stage_id": "STAGE_1",
+      "related_entities": [
+        "JOB_004",
+        "JOB_004_OP_1",
+        "STAGE_1"
+      ],
+      "description": "Operation JOB_004_OP_1 (job JOB_004) finished 4.00h after planned end.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000024"
+      ],
+      "metadata": {
+        "delay_hours": 4.0
+      }
+    },
+    {
+      "event_id": "EVT_000099",
+      "event_type": "RISK_WARNING",
+      "timestamp": "2015-11-01 18:00:00",
+      "time_step": 18,
+      "machine_id": "M26",
+      "job_id": null,
+      "operation_id": null,
+      "stage_id": "STAGE_1",
+      "related_entities": [
+        "M26"
+      ],
+      "description": "Risk signal warning on M26: score=1.0000 (horizon=24h).",
+      "source": "risk_signal",
+      "causal_event_ids": [],
+      "metadata": {
+        "risk_score": 0.999955948123762,
+        "horizon": 24,
+        "model_version": "azure-hgb-v1",
+        "signal_source": "model"
+      }
+    },
+    {
+      "event_id": "EVT_000100",
+      "event_type": "RISK_WARNING",
+      "timestamp": "2015-11-01 18:00:00",
+      "time_step": 18,
+      "machine_id": "M43",
+      "job_id": null,
+      "operation_id": null,
+      "stage_id": "STAGE_2",
+      "related_entities": [
+        "M43"
+      ],
+      "description": "Risk signal warning on M43: score=1.0000 (horizon=24h).",
+      "source": "risk_signal",
+      "causal_event_ids": [],
+      "metadata": {
+        "risk_score": 0.9999530397153957,
+        "horizon": 24,
+        "model_version": "azure-hgb-v1",
+        "signal_source": "model"
+      }
+    },
+    {
+      "event_id": "EVT_000101",
+      "event_type": "RISK_WARNING",
+      "timestamp": "2015-11-01 18:00:00",
+      "time_step": 18,
+      "machine_id": "M78",
+      "job_id": null,
+      "operation_id": null,
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "M78"
+      ],
+      "description": "Risk signal warning on M78: score=0.9999 (horizon=24h).",
+      "source": "risk_signal",
+      "causal_event_ids": [],
+      "metadata": {
+        "risk_score": 0.9999107160767409,
+        "horizon": 24,
+        "model_version": "azure-hgb-v1",
+        "signal_source": "model"
+      }
+    },
+    {
+      "event_id": "EVT_000102",
+      "event_type": "MATERIAL_MOVEMENT",
+      "timestamp": "2015-11-01 18:00:00",
+      "time_step": 18,
+      "machine_id": "M43",
+      "job_id": "JOB_004",
+      "operation_id": "JOB_004_OP_2",
+      "stage_id": "STAGE_2",
+      "related_entities": [
+        "STAGE_2",
+        "JOB_004",
+        "M43"
+      ],
+      "description": "Consumed 1 unit(s) at STAGE_2 for JOB_004_OP_2.",
+      "source": "simulator",
+      "causal_event_ids": [],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000103",
+      "event_type": "BUFFER_CHANGE",
+      "timestamp": "2015-11-01 18:00:00",
+      "time_step": 18,
+      "machine_id": null,
+      "job_id": "JOB_004",
+      "operation_id": null,
+      "stage_id": "STAGE_2",
+      "related_entities": [
+        "BUF_STAGE_1_TO_2",
+        "JOB_004"
+      ],
+      "description": "Buffer BUF_STAGE_1_TO_2 quantity changed to 0/3.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000102"
+      ],
+      "metadata": {
+        "buffer_id": "BUF_STAGE_1_TO_2",
+        "quantity": 0,
+        "capacity": 3
+      }
+    },
+    {
+      "event_id": "EVT_000104",
+      "event_type": "OPERATION_START",
+      "timestamp": "2015-11-01 18:00:00",
+      "time_step": 18,
+      "machine_id": "M43",
+      "job_id": "JOB_004",
+      "operation_id": "JOB_004_OP_2",
+      "stage_id": "STAGE_2",
+      "related_entities": [
+        "M43",
+        "JOB_004",
+        "JOB_004_OP_2",
+        "STAGE_2"
+      ],
+      "description": "Started JOB_004_OP_2 (job JOB_004) on M43 (remaining 4.00h).",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000098"
+      ],
+      "metadata": {
+        "nominal_duration_hours": 4.0,
+        "elapsed_work_hours": 0.0,
+        "remaining_work_hours": 4.0
+      }
+    },
+    {
+      "event_id": "EVT_000105",
+      "event_type": "MATERIAL_SHORTAGE",
+      "timestamp": "2015-11-01 18:00:00",
+      "time_step": 18,
+      "machine_id": "M78",
+      "job_id": "JOB_004",
+      "operation_id": "JOB_004_OP_3",
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "STAGE_3",
+        "JOB_004",
+        "JOB_004_OP_3",
+        "M78"
+      ],
+      "description": "Material/WIP shortage at STAGE_3 for JOB_004_OP_3 (job JOB_004); upstream predecessor delayed.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000083"
+      ],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000106",
+      "event_type": "PRODUCTION_DELAY",
+      "timestamp": "2015-11-01 18:00:00",
+      "time_step": 18,
+      "machine_id": "M78",
+      "job_id": "JOB_004",
+      "operation_id": "JOB_004_OP_3",
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "JOB_004",
+        "JOB_004_OP_3",
+        "STAGE_3"
+      ],
+      "description": "Downstream operation JOB_004_OP_3 delayed at STAGE_3 due to upstream shortage.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000105",
+        "EVT_000083"
+      ],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000107",
+      "event_type": "OPERATION_COMPLETION",
+      "timestamp": "2015-11-01 20:00:00",
+      "time_step": 20,
+      "machine_id": "M78",
+      "job_id": "JOB_002",
+      "operation_id": "JOB_002_OP_3",
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "M78",
+        "JOB_002",
+        "JOB_002_OP_3",
+        "STAGE_3"
+      ],
+      "description": "Operation JOB_002_OP_3 (job JOB_002) finished processing on M78.",
+      "source": "simulator",
+      "causal_event_ids": [],
+      "metadata": {
+        "nominal_duration_hours": 3.0,
+        "elapsed_work_hours": 3.0,
+        "remaining_work_hours": 0.0
+      }
+    },
+    {
+      "event_id": "EVT_000108",
+      "event_type": "MATERIAL_MOVEMENT",
+      "timestamp": "2015-11-01 20:00:00",
+      "time_step": 20,
+      "machine_id": "M78",
+      "job_id": "JOB_002",
+      "operation_id": "JOB_002_OP_3",
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "JOB_002",
+        "JOB_002_OP_3",
+        "STAGE_3",
+        "FINISHED_GOODS"
+      ],
+      "description": "Job JOB_002 moved 1 unit(s) from STAGE_3 to FINISHED_GOODS.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000107"
+      ],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000109",
+      "event_type": "JOB_MOVEMENT",
+      "timestamp": "2015-11-01 20:00:00",
+      "time_step": 20,
+      "machine_id": null,
+      "job_id": "JOB_002",
+      "operation_id": "JOB_002_OP_3",
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "JOB_002",
+        "JOB_002_OP_3"
+      ],
+      "description": "Job JOB_002 completed JOB_002_OP_3 and advanced to COMPLETION.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000108"
+      ],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000110",
+      "event_type": "OPERATION_COMPLETION",
+      "timestamp": "2015-11-01 22:00:00",
+      "time_step": 22,
+      "machine_id": "M43",
+      "job_id": "JOB_004",
+      "operation_id": "JOB_004_OP_2",
+      "stage_id": "STAGE_2",
+      "related_entities": [
+        "M43",
+        "JOB_004",
+        "JOB_004_OP_2",
+        "STAGE_2"
+      ],
+      "description": "Operation JOB_004_OP_2 (job JOB_004) finished processing on M43.",
+      "source": "simulator",
+      "causal_event_ids": [],
+      "metadata": {
+        "nominal_duration_hours": 4.0,
+        "elapsed_work_hours": 4.0,
+        "remaining_work_hours": 0.0
+      }
+    },
+    {
+      "event_id": "EVT_000111",
+      "event_type": "MATERIAL_MOVEMENT",
+      "timestamp": "2015-11-01 22:00:00",
+      "time_step": 22,
+      "machine_id": "M43",
+      "job_id": "JOB_004",
+      "operation_id": "JOB_004_OP_2",
+      "stage_id": "STAGE_2",
+      "related_entities": [
+        "JOB_004",
+        "JOB_004_OP_2",
+        "STAGE_2",
+        "STAGE_3"
+      ],
+      "description": "Job JOB_004 moved 1 unit(s) from STAGE_2 to STAGE_3.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000110"
+      ],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000112",
+      "event_type": "BUFFER_CHANGE",
+      "timestamp": "2015-11-01 22:00:00",
+      "time_step": 22,
+      "machine_id": null,
+      "job_id": "JOB_004",
+      "operation_id": null,
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "BUF_STAGE_2_TO_3",
+        "JOB_004"
+      ],
+      "description": "Buffer BUF_STAGE_2_TO_3 quantity changed to 1/3.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000111"
+      ],
+      "metadata": {
+        "buffer_id": "BUF_STAGE_2_TO_3",
+        "quantity": 1,
+        "capacity": 3
+      }
+    },
+    {
+      "event_id": "EVT_000113",
+      "event_type": "JOB_MOVEMENT",
+      "timestamp": "2015-11-01 22:00:00",
+      "time_step": 22,
+      "machine_id": null,
+      "job_id": "JOB_004",
+      "operation_id": "JOB_004_OP_2",
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "JOB_004",
+        "JOB_004_OP_2"
+      ],
+      "description": "Job JOB_004 completed JOB_004_OP_2 and advanced to STAGE_3.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000111"
+      ],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000114",
+      "event_type": "MATERIAL_MOVEMENT",
+      "timestamp": "2015-11-01 22:00:00",
+      "time_step": 22,
+      "machine_id": "M78",
+      "job_id": "JOB_004",
+      "operation_id": "JOB_004_OP_3",
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "STAGE_3",
+        "JOB_004",
+        "M78"
+      ],
+      "description": "Consumed 1 unit(s) at STAGE_3 for JOB_004_OP_3.",
+      "source": "simulator",
+      "causal_event_ids": [],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000115",
+      "event_type": "BUFFER_CHANGE",
+      "timestamp": "2015-11-01 22:00:00",
+      "time_step": 22,
+      "machine_id": null,
+      "job_id": "JOB_004",
+      "operation_id": null,
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "BUF_STAGE_2_TO_3",
+        "JOB_004"
+      ],
+      "description": "Buffer BUF_STAGE_2_TO_3 quantity changed to 0/3.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000114"
+      ],
+      "metadata": {
+        "buffer_id": "BUF_STAGE_2_TO_3",
+        "quantity": 0,
+        "capacity": 3
+      }
+    },
+    {
+      "event_id": "EVT_000116",
+      "event_type": "OPERATION_START",
+      "timestamp": "2015-11-01 22:00:00",
+      "time_step": 22,
+      "machine_id": "M78",
+      "job_id": "JOB_004",
+      "operation_id": "JOB_004_OP_3",
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "M78",
+        "JOB_004",
+        "JOB_004_OP_3",
+        "STAGE_3"
+      ],
+      "description": "Started JOB_004_OP_3 (job JOB_004) on M78 (remaining 3.00h).",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000083"
+      ],
+      "metadata": {
+        "nominal_duration_hours": 3.0,
+        "elapsed_work_hours": 0.0,
+        "remaining_work_hours": 3.0
+      }
+    },
+    {
+      "event_id": "EVT_000117",
+      "event_type": "RISK_WARNING",
+      "timestamp": "2015-11-02 00:00:00",
+      "time_step": 24,
+      "machine_id": "M26",
+      "job_id": null,
+      "operation_id": null,
+      "stage_id": "STAGE_1",
+      "related_entities": [
+        "M26"
+      ],
+      "description": "Risk signal warning on M26: score=1.0000 (horizon=24h).",
+      "source": "risk_signal",
+      "causal_event_ids": [],
+      "metadata": {
+        "risk_score": 0.999955907831763,
+        "horizon": 24,
+        "model_version": "azure-hgb-v1",
+        "signal_source": "model"
+      }
+    },
+    {
+      "event_id": "EVT_000118",
+      "event_type": "RISK_WARNING",
+      "timestamp": "2015-11-02 00:00:00",
+      "time_step": 24,
+      "machine_id": "M43",
+      "job_id": null,
+      "operation_id": null,
+      "stage_id": "STAGE_2",
+      "related_entities": [
+        "M43"
+      ],
+      "description": "Risk signal warning on M43: score=1.0000 (horizon=24h).",
+      "source": "risk_signal",
+      "causal_event_ids": [],
+      "metadata": {
+        "risk_score": 0.9999560162961054,
+        "horizon": 24,
+        "model_version": "azure-hgb-v1",
+        "signal_source": "model"
+      }
+    },
+    {
+      "event_id": "EVT_000119",
+      "event_type": "RISK_WARNING",
+      "timestamp": "2015-11-02 00:00:00",
+      "time_step": 24,
+      "machine_id": "M78",
+      "job_id": null,
+      "operation_id": null,
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "M78"
+      ],
+      "description": "Risk signal warning on M78: score=0.9999 (horizon=24h).",
+      "source": "risk_signal",
+      "causal_event_ids": [],
+      "metadata": {
+        "risk_score": 0.9999107160767409,
+        "horizon": 24,
+        "model_version": "azure-hgb-v1",
+        "signal_source": "model"
+      }
+    },
+    {
+      "event_id": "EVT_000120",
+      "event_type": "OPERATION_COMPLETION",
+      "timestamp": "2015-11-02 01:00:00",
+      "time_step": 25,
+      "machine_id": "M78",
+      "job_id": "JOB_004",
+      "operation_id": "JOB_004_OP_3",
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "M78",
+        "JOB_004",
+        "JOB_004_OP_3",
+        "STAGE_3"
+      ],
+      "description": "Operation JOB_004_OP_3 (job JOB_004) finished processing on M78.",
+      "source": "simulator",
+      "causal_event_ids": [],
+      "metadata": {
+        "nominal_duration_hours": 3.0,
+        "elapsed_work_hours": 3.0,
+        "remaining_work_hours": 0.0
+      }
+    },
+    {
+      "event_id": "EVT_000121",
+      "event_type": "MATERIAL_MOVEMENT",
+      "timestamp": "2015-11-02 01:00:00",
+      "time_step": 25,
+      "machine_id": "M78",
+      "job_id": "JOB_004",
+      "operation_id": "JOB_004_OP_3",
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "JOB_004",
+        "JOB_004_OP_3",
+        "STAGE_3",
+        "FINISHED_GOODS"
+      ],
+      "description": "Job JOB_004 moved 1 unit(s) from STAGE_3 to FINISHED_GOODS.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000120"
+      ],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000122",
+      "event_type": "JOB_MOVEMENT",
+      "timestamp": "2015-11-02 01:00:00",
+      "time_step": 25,
+      "machine_id": null,
+      "job_id": "JOB_004",
+      "operation_id": "JOB_004_OP_3",
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "JOB_004",
+        "JOB_004_OP_3"
+      ],
+      "description": "Job JOB_004 completed JOB_004_OP_3 and advanced to COMPLETION.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000121"
+      ],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000123",
+      "event_type": "MACHINE_FAILURE",
+      "timestamp": "2015-11-02 06:00:00",
+      "time_step": 30,
+      "machine_id": "M26",
+      "job_id": null,
+      "operation_id": null,
+      "stage_id": "STAGE_1",
+      "related_entities": [
+        "M26",
+        "FAIL_M26_0004"
+      ],
+      "description": "Failure FAIL_M26_0004 (comp1) occurred on M26.",
+      "source": "historical_dataset",
+      "causal_event_ids": [],
+      "metadata": {
+        "failure_id": "FAIL_M26_0004",
+        "components": [
+          "comp1"
+        ],
+        "during_simulated_maintenance": false
+      }
+    },
+    {
+      "event_id": "EVT_000124",
+      "event_type": "MACHINE_FAILURE",
+      "timestamp": "2015-11-02 06:00:00",
+      "time_step": 30,
+      "machine_id": "M43",
+      "job_id": null,
+      "operation_id": null,
+      "stage_id": "STAGE_2",
+      "related_entities": [
+        "M43",
+        "FAIL_M43_0005"
+      ],
+      "description": "Failure FAIL_M43_0005 (comp1) occurred on M43.",
+      "source": "historical_dataset",
+      "causal_event_ids": [],
+      "metadata": {
+        "failure_id": "FAIL_M43_0005",
+        "components": [
+          "comp1"
+        ],
+        "during_simulated_maintenance": false
+      }
+    },
+    {
+      "event_id": "EVT_000125",
+      "event_type": "MACHINE_FAILURE",
+      "timestamp": "2015-11-02 06:00:00",
+      "time_step": 30,
+      "machine_id": "M78",
+      "job_id": null,
+      "operation_id": null,
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "M78",
+        "FAIL_M78_0006"
+      ],
+      "description": "Failure FAIL_M78_0006 (comp4) occurred on M78.",
+      "source": "historical_dataset",
+      "causal_event_ids": [],
+      "metadata": {
+        "failure_id": "FAIL_M78_0006",
+        "components": [
+          "comp4"
+        ],
+        "during_simulated_maintenance": false
+      }
+    },
+    {
+      "event_id": "EVT_000126",
+      "event_type": "REPAIR_START",
+      "timestamp": "2015-11-02 06:00:00",
+      "time_step": 30,
+      "machine_id": "M26",
+      "job_id": null,
+      "operation_id": null,
+      "stage_id": "STAGE_1",
+      "related_entities": [
+        "M26"
+      ],
+      "description": "Repair started on M26 (duration 4.00h).",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000123"
+      ],
+      "metadata": {
+        "duration_hours": 4.0
+      }
+    },
+    {
+      "event_id": "EVT_000127",
+      "event_type": "REPAIR_START",
+      "timestamp": "2015-11-02 06:00:00",
+      "time_step": 30,
+      "machine_id": "M43",
+      "job_id": null,
+      "operation_id": null,
+      "stage_id": "STAGE_2",
+      "related_entities": [
+        "M43"
+      ],
+      "description": "Repair started on M43 (duration 4.00h).",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000124"
+      ],
+      "metadata": {
+        "duration_hours": 4.0
+      }
+    },
+    {
+      "event_id": "EVT_000128",
+      "event_type": "REPAIR_START",
+      "timestamp": "2015-11-02 06:00:00",
+      "time_step": 30,
+      "machine_id": "M78",
+      "job_id": null,
+      "operation_id": null,
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "M78"
+      ],
+      "description": "Repair started on M78 (duration 4.00h).",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000125"
+      ],
+      "metadata": {
+        "duration_hours": 4.0
+      }
+    },
+    {
+      "event_id": "EVT_000129",
+      "event_type": "REPAIR_COMPLETION",
+      "timestamp": "2015-11-02 10:00:00",
+      "time_step": 34,
+      "machine_id": "M26",
+      "job_id": null,
+      "operation_id": null,
+      "stage_id": "STAGE_1",
+      "related_entities": [
+        "M26"
+      ],
+      "description": "Repair completed on M26; machine availability restored.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000126"
+      ],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000130",
+      "event_type": "REPAIR_COMPLETION",
+      "timestamp": "2015-11-02 10:00:00",
+      "time_step": 34,
+      "machine_id": "M43",
+      "job_id": null,
+      "operation_id": null,
+      "stage_id": "STAGE_2",
+      "related_entities": [
+        "M43"
+      ],
+      "description": "Repair completed on M43; machine availability restored.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000127"
+      ],
+      "metadata": {}
+    },
+    {
+      "event_id": "EVT_000131",
+      "event_type": "REPAIR_COMPLETION",
+      "timestamp": "2015-11-02 10:00:00",
+      "time_step": 34,
+      "machine_id": "M78",
+      "job_id": null,
+      "operation_id": null,
+      "stage_id": "STAGE_3",
+      "related_entities": [
+        "M78"
+      ],
+      "description": "Repair completed on M78; machine availability restored.",
+      "source": "simulator",
+      "causal_event_ids": [
+        "EVT_000128"
+      ],
+      "metadata": {}
+    }
+  ],
+  "metrics": {
+    "throughput_jobs_per_hour": 0.16,
+    "completed_jobs_count": 4,
+    "total_jobs_count": 4,
+    "machine_utilization": {
+      "M15": 0.208333,
+      "M69": 0.083333,
+      "M90": 0.0625,
+      "M26": 0.208333,
+      "M43": 0.25,
+      "M78": 0.1875
+    },
+    "average_machine_utilization": 0.166666,
+    "total_production_time_hours": 48.0,
+    "makespan_hours": 25.0,
+    "job_completion_times": {
+      "JOB_001": "2015-11-01 12:00:00",
+      "JOB_002": "2015-11-01 20:00:00",
+      "JOB_003": "2015-11-01 17:00:00",
+      "JOB_004": "2015-11-02 01:00:00"
+    },
+    "job_delays_hours": {
+      "JOB_001": 0.0,
+      "JOB_002": 4.0,
+      "JOB_003": 0.0,
+      "JOB_004": 4.0
+    },
+    "total_job_delay_hours": 8.0,
+    "planned_maintenance_downtime_hours": 2.0,
+    "unexpected_failure_downtime_hours": 24.0,
+    "total_downtime_hours": 26.0,
+    "elapsed_factory_planned_maintenance_hours": 2.0,
+    "elapsed_factory_unexpected_failure_hours": 8.0,
+    "elapsed_factory_any_downtime_hours": 10.0,
+    "machine_idle_time_hours": {
+      "M15": 32.0,
+      "M69": 40.0,
+      "M90": 41.0,
+      "M26": 34.0,
+      "M43": 32.0,
+      "M78": 35.0
+    },
+    "total_machine_idle_time_hours": 214.0,
+    "planned_maintenance_executions": 1,
+    "unexpected_failure_count": 6,
+    "suppressed_failure_count": 0,
+    "suppressed_alert_count": 0
+  },
+  "risk_signals_observed": [
+    {
+      "machine_id": "M15",
+      "risk_score": 0.9999612529024638,
+      "timestamp": "2015-11-01 00:00:00",
+      "time_step": 0,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M69",
+      "risk_score": 0.9999513559297886,
+      "timestamp": "2015-11-01 00:00:00",
+      "time_step": 0,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M90",
+      "risk_score": 0.9999369226902928,
+      "timestamp": "2015-11-01 00:00:00",
+      "time_step": 0,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M26",
+      "risk_score": 1.7245505923949786e-6,
+      "timestamp": "2015-11-01 00:00:00",
+      "time_step": 0,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M43",
+      "risk_score": 1.1417832209973755e-6,
+      "timestamp": "2015-11-01 00:00:00",
+      "time_step": 0,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M78",
+      "risk_score": 8.902025206096915e-7,
+      "timestamp": "2015-11-01 00:00:00",
+      "time_step": 0,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M26",
+      "risk_score": 0.9998996842341421,
+      "timestamp": "2015-11-01 06:00:00",
+      "time_step": 6,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M43",
+      "risk_score": 0.9999592660385311,
+      "timestamp": "2015-11-01 06:00:00",
+      "time_step": 6,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M78",
+      "risk_score": 0.9999454359744798,
+      "timestamp": "2015-11-01 06:00:00",
+      "time_step": 6,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M15",
+      "risk_score": 8.905419882082475e-7,
+      "timestamp": "2015-11-01 12:00:00",
+      "time_step": 12,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M69",
+      "risk_score": 8.902025206096915e-7,
+      "timestamp": "2015-11-01 12:00:00",
+      "time_step": 12,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M90",
+      "risk_score": 9.061354882725468e-7,
+      "timestamp": "2015-11-01 12:00:00",
+      "time_step": 12,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M26",
+      "risk_score": 0.99994681540023,
+      "timestamp": "2015-11-01 12:00:00",
+      "time_step": 12,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M43",
+      "risk_score": 0.9999530397153957,
+      "timestamp": "2015-11-01 12:00:00",
+      "time_step": 12,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M78",
+      "risk_score": 0.9999107160767409,
+      "timestamp": "2015-11-01 12:00:00",
+      "time_step": 12,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M15",
+      "risk_score": 8.905419882082475e-7,
+      "timestamp": "2015-11-01 18:00:00",
+      "time_step": 18,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M69",
+      "risk_score": 9.040633427897603e-7,
+      "timestamp": "2015-11-01 18:00:00",
+      "time_step": 18,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M90",
+      "risk_score": 9.061354882725468e-7,
+      "timestamp": "2015-11-01 18:00:00",
+      "time_step": 18,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M26",
+      "risk_score": 0.999955948123762,
+      "timestamp": "2015-11-01 18:00:00",
+      "time_step": 18,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M43",
+      "risk_score": 0.9999530397153957,
+      "timestamp": "2015-11-01 18:00:00",
+      "time_step": 18,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M78",
+      "risk_score": 0.9999107160767409,
+      "timestamp": "2015-11-01 18:00:00",
+      "time_step": 18,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M15",
+      "risk_score": 8.905419882082475e-7,
+      "timestamp": "2015-11-02 00:00:00",
+      "time_step": 24,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M69",
+      "risk_score": 9.040633427897603e-7,
+      "timestamp": "2015-11-02 00:00:00",
+      "time_step": 24,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M90",
+      "risk_score": 9.061354882725468e-7,
+      "timestamp": "2015-11-02 00:00:00",
+      "time_step": 24,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M26",
+      "risk_score": 0.999955907831763,
+      "timestamp": "2015-11-02 00:00:00",
+      "time_step": 24,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M43",
+      "risk_score": 0.9999560162961054,
+      "timestamp": "2015-11-02 00:00:00",
+      "time_step": 24,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M78",
+      "risk_score": 0.9999107160767409,
+      "timestamp": "2015-11-02 00:00:00",
+      "time_step": 24,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M15",
+      "risk_score": 8.905419882082475e-7,
+      "timestamp": "2015-11-02 06:00:00",
+      "time_step": 30,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M69",
+      "risk_score": 1.4512620559725608e-6,
+      "timestamp": "2015-11-02 06:00:00",
+      "time_step": 30,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M90",
+      "risk_score": 9.061354882725468e-7,
+      "timestamp": "2015-11-02 06:00:00",
+      "time_step": 30,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M15",
+      "risk_score": 8.905419882082475e-7,
+      "timestamp": "2015-11-02 12:00:00",
+      "time_step": 36,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M69",
+      "risk_score": 2.008209764668561e-6,
+      "timestamp": "2015-11-02 12:00:00",
+      "time_step": 36,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M90",
+      "risk_score": 9.061354882725468e-7,
+      "timestamp": "2015-11-02 12:00:00",
+      "time_step": 36,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M26",
+      "risk_score": 1.0155773283582905e-6,
+      "timestamp": "2015-11-02 12:00:00",
+      "time_step": 36,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M43",
+      "risk_score": 1.0155773283582905e-6,
+      "timestamp": "2015-11-02 12:00:00",
+      "time_step": 36,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M78",
+      "risk_score": 9.061354882725468e-7,
+      "timestamp": "2015-11-02 12:00:00",
+      "time_step": 36,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M15",
+      "risk_score": 8.905419882082475e-7,
+      "timestamp": "2015-11-02 18:00:00",
+      "time_step": 42,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M69",
+      "risk_score": 9.817667440571306e-7,
+      "timestamp": "2015-11-02 18:00:00",
+      "time_step": 42,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M90",
+      "risk_score": 9.061354882725468e-7,
+      "timestamp": "2015-11-02 18:00:00",
+      "time_step": 42,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M26",
+      "risk_score": 1.2596497691402725e-6,
+      "timestamp": "2015-11-02 18:00:00",
+      "time_step": 42,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M43",
+      "risk_score": 1.0155773283582905e-6,
+      "timestamp": "2015-11-02 18:00:00",
+      "time_step": 42,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M78",
+      "risk_score": 9.061354882725468e-7,
+      "timestamp": "2015-11-02 18:00:00",
+      "time_step": 42,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M15",
+      "risk_score": 8.905419882082475e-7,
+      "timestamp": "2015-11-03 00:00:00",
+      "time_step": 48,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M69",
+      "risk_score": 9.817667440571306e-7,
+      "timestamp": "2015-11-03 00:00:00",
+      "time_step": 48,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M90",
+      "risk_score": 9.061354882725468e-7,
+      "timestamp": "2015-11-03 00:00:00",
+      "time_step": 48,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M26",
+      "risk_score": 9.208597723461231e-7,
+      "timestamp": "2015-11-03 00:00:00",
+      "time_step": 48,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M43",
+      "risk_score": 1.0155773283582905e-6,
+      "timestamp": "2015-11-03 00:00:00",
+      "time_step": 48,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    },
+    {
+      "machine_id": "M78",
+      "risk_score": 9.061354882725468e-7,
+      "timestamp": "2015-11-03 00:00:00",
+      "time_step": 48,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "horizon": 24,
+      "source": "model",
+      "model_version": "azure-hgb-v1"
+    }
+  ],
+  "missing_risk_observations": [
+    {
+      "machine_id": "M15",
+      "timestamp": "2015-11-01 06:00:00",
+      "time_step": 6,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "status": "UNAVAILABLE_MISSING_FEATURE_ROW"
+    },
+    {
+      "machine_id": "M69",
+      "timestamp": "2015-11-01 06:00:00",
+      "time_step": 6,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "status": "UNAVAILABLE_MISSING_FEATURE_ROW"
+    },
+    {
+      "machine_id": "M90",
+      "timestamp": "2015-11-01 06:00:00",
+      "time_step": 6,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "status": "UNAVAILABLE_MISSING_FEATURE_ROW"
+    },
+    {
+      "machine_id": "M26",
+      "timestamp": "2015-11-02 06:00:00",
+      "time_step": 30,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "status": "UNAVAILABLE_MISSING_FEATURE_ROW"
+    },
+    {
+      "machine_id": "M43",
+      "timestamp": "2015-11-02 06:00:00",
+      "time_step": 30,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "status": "UNAVAILABLE_MISSING_FEATURE_ROW"
+    },
+    {
+      "machine_id": "M78",
+      "timestamp": "2015-11-02 06:00:00",
+      "time_step": 30,
+      "scenario_id": "NOV2015_PLANNED_MAINT_HANDOFF",
+      "status": "UNAVAILABLE_MISSING_FEATURE_ROW"
+    }
+  ],
+  "suppressed_failures": [],
+  "suppressed_alerts": [],
+  "maintenance_records": [
+    {
+      "record_id": "MAINT_M15_01",
+      "machine_id": "M15",
+      "status": "EXECUTED",
+      "timestamp": "2015-11-01 02:00:00",
+      "duration_hours": 2.0,
+      "actual_start_time": "2015-11-01 02:00:00",
+      "actual_end_time": "2015-11-01 04:00:00",
+      "serviced_components": [
+        "comp1",
+        "comp2",
+        "comp3",
+        "comp4"
+      ],
+      "recommendation_id": "REC_M15_01",
+      "policy_reference": "scheduled_window_demo",
+      "reason": "scheduled_maintenance",
+      "simulated_action": true,
+      "historical_replay_note": "Historical replay limitation: simulated maintenance interventions do not modify recorded future sensor telemetry, risk signals, or ground-truth historical failure timestamps in Azure PdM. Simulated maintenance records planned intervention downtime without claiming real-world failure prevention."
+    },
+    {
+      "record_id": "REC_M15_01",
+      "machine_id": "M15",
+      "status": "RECOMMENDED",
+      "timestamp": "2015-11-01 01:00:00",
+      "duration_hours": 2.0,
+      "actual_start_time": null,
+      "actual_end_time": null,
+      "serviced_components": [],
+      "recommendation_id": null,
+      "policy_reference": "advisory_risk_threshold_0.5",
+      "reason": "Advisory warning check after elevated t=0 risk signal on M15",
+      "simulated_action": true,
+      "historical_replay_note": "Historical replay limitation: simulated maintenance interventions do not modify recorded future sensor telemetry, risk signals, or ground-truth historical failure timestamps in Azure PdM. Simulated maintenance records planned intervention downtime without claiming real-world failure prevention."
+    }
+  ]
+}
