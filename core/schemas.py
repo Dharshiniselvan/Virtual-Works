@@ -108,6 +108,9 @@ class KAIROSComparisonResponse(BaseModel):
 
     baseline_results: dict
     optimized_results: dict
+    
+    baseline_oeg: dict
+    optimized_oeg: dict
 
     baseline_impact: ImpactResult
     optimized_impact: ImpactResult

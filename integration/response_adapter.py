@@ -38,6 +38,9 @@ class KairosResponseAdapter:
             ],
             baseline_results=baseline,
             optimized_results=optimized,
+             baseline_oeg=pipeline_output["baseline_oeg"],
+            optimized_oeg=pipeline_output["optimized_oeg"],
             baseline_impact=pipeline_output["baseline_impact"],
             optimized_impact=pipeline_output["optimized_impact"],
+           
         )

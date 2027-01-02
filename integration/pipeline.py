@@ -18,7 +18,10 @@ from simulation.maintenance import (
     MaintenanceRecommendation,
     ScheduledMaintenanceWindow,
 )
-
+from oeg import (
+    build_oeg_from_simulation,
+    export_oeg_to_dict,
+)
 
 def _convert_maintenance_recommendations(recommendations):
     """Convert KAIROS recommendations into simulator-native objects."""
@@ -189,7 +192,14 @@ def run_kairos_pipeline(
     )
 
     optimized_simulation = runner.run_scenario(optimized_scenario)
+       # 8. Generate baseline and optimized Operational Evidence Graphs
+    baseline_oeg = export_oeg_to_dict(
+        build_oeg_from_simulation(baseline_simulation_result)
+    )
 
+    optimized_oeg = export_oeg_to_dict(
+        build_oeg_from_simulation(optimized_simulation)
+    )
     # 8. Adapt simulator results
     baseline_output = KairosResultAdapter.adapt(
         baseline_simulation_result
@@ -231,6 +241,8 @@ def run_kairos_pipeline(
         "optimized_results": optimized_output,
         "baseline_impact": baseline_impact,
         "optimized_impact": optimized_impact,
+        "baseline_oeg": baseline_oeg,
+        "optimized_oeg": optimized_oeg,
     }
 
     return KairosResponseAdapter.adapt(pipeline_output)
